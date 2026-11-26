@@ -325,6 +325,16 @@ body {
     }
 }
 
+/* Theme toggle only shows light/dark icons, even while following the system preference */
+.custom-color-mode-toggle [class*='systemToggleIcon'] {
+  display: none !important;
+}
+
+html[data-theme='light'][data-theme-choice='system'] .custom-color-mode-toggle [class*='lightToggleIcon'],
+html[data-theme='dark'][data-theme-choice='system'] .custom-color-mode-toggle [class*='darkToggleIcon'] {
+  display: initial;
+}
+
 /* View Transitions API for theme toggle */
 html.theme-transitioning::view-transition-old(root),
 html.theme-transitioning::view-transition-new(root),
