@@ -60,11 +60,12 @@ export const calendarData: MilestoneItem[] = [
         date: '14 october - 3 november',
         tasks: [
           'Privacy Policy Definition',
-          'Analysis of the Risks',
-          'Technical Risks and Maintainability',
-          'Negotiation Plan',
-          'Frontend:  Simple page with a file input and output',
-          'Backend: Simple anonymization implementation (supression)',
+          'Licensing and Intellectual Property',
+          'Sector-Specific Regulation',
+          'Terms and Conditions',
+          'Usability and Digital Accessibility',
+          'Frontend: Simple page with a file input and output',
+          'Backend - PII detection',
           'Presentation',
         ]
       }
@@ -79,9 +80,10 @@ export const calendarData: MilestoneItem[] = [
         date: '4 november - 15 december',
         tasks: [
           'MVP',
-          'Frontend: more anonymization techniques and other file formats options',
-          'Backend: apply more anonymization techniques and processing of other file formats',
-          'Simple database',
+          'Frontend - more anonymization techniques and other file formats options',
+          'Backend - apply anonymization techniques and processing of file formats TXT, PDF',
+          'Keycloak integration',
+          'Simple database ?',
         ]
       }
     ]

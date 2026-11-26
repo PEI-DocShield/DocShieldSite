@@ -13,6 +13,7 @@ phases:
       - Terms and Conditions
       - Usability and Digital Accessibility
       - "Frontend: Simple page with a file input and output"
+      - Backend - PII detection
       - Presentation
 ---
 
