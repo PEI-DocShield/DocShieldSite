@@ -11,7 +11,10 @@ export interface MeetingMinute {
   Content: React.ComponentType;
 }
 
-const fileContents: MeetingMinute[] = req.keys().map((key, index) => {
+// req.keys() is ordered alphabetically (1, 10, 11, 2, ...), so sort numerically by file name
+const sortedKeys = [...req.keys()].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+
+const fileContents: MeetingMinute[] = sortedKeys.map((key, index) => {
   const mod = req(key);
   const Content = mod.default;
   const frontMatter = mod.frontMatter || {};
@@ -41,10 +44,8 @@ const fileContents: MeetingMinute[] = req.keys().map((key, index) => {
 });
 
 export default function MeetingMinutesViewer(): React.JSX.Element {
-  const meetingMinutesData = [...fileContents];
-  // Sort them so Meeting 1 is first
-  meetingMinutesData.sort((a, b) => a.id - b.id);
-  
+  const meetingMinutesData = fileContents;
+
   const [selectedId, setSelectedId] = useState(meetingMinutesData[0]?.id);
   const currentMeeting = meetingMinutesData.find(m => m.id === selectedId) || meetingMinutesData[0];
 
