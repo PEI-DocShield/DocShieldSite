@@ -69,7 +69,7 @@ Beatriz is a member of her company's DPO (Data Protection Officer) team who hand
 
 ## Requirements
 
-> See the requirements in **[HERE](/docs/documentation/requirements)**
+> See the requirements in **[HERE](/docs/documentation/requirements#milestone-2)**
 
 ## Architecture
 
@@ -83,13 +83,13 @@ Beatriz is a member of her company's DPO (Data Protection Officer) team who hand
 
 <img src={require('@site/static/milestones_imgs/architecture_tec.png').default} alt="Architecture with technologies" />
 
-> See the architecture in detail in **[HERE](/docs/documentation/architecture)**
+> See the architecture in detail in **[HERE](/docs/documentation/architecture#milestone-2)**
 
 ## Deployment Diagram
 
 <img src={require('@site/static/milestones_imgs/deployment.png').default} alt="Deployment Diagram" />
 
-> See the deployment diagram in detail in **[HERE](/docs/documentation/deployment-diagram)**
+> See the deployment diagram in detail in **[HERE](/docs/documentation/deployment-diagram#milestone-2)**
 
 ## Domain Model
 

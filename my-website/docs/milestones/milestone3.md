@@ -76,7 +76,7 @@ The third milestone (13 October – 3 November) focused on the legal, privacy an
 
 <img src={require('@site/static/milestones_imgs/m3/security_measures.png').default} alt="Security measures to protect data" />
 
-> See the full data protection and privacy documentation in **[HERE](/docs/documentation/data-protection)**
+> See the full data protection and privacy documentation in **[HERE](/docs/documentation/data-protection#milestone-3)**
 
 ## Licenses
 
@@ -100,7 +100,7 @@ Instead of being subject to one sector's rules, the system acts as a tool to hel
 
 **AI Act:** Minimal Risk (Support Application).
 
-> See the full licensing and regulation documentation in **[HERE](/docs/documentation/licensing-regulation)**
+> See the full licensing and regulation documentation in **[HERE](/docs/documentation/licensing-regulation#milestone-3)**
 
 ## Terms and Conditions
 
