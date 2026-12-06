@@ -7,6 +7,7 @@ import BentoGrid from '../components/BentoGrid';
 import TeamPolaroids from '../components/TeamPolaroids';
 import AnimatedHero from '../components/AnimatedHero';
 import HowItWorksSection from '../how-it-works';
+import FeaturesSection from '../features';
 import ScrollScrubReveal from '../components/ScrollScrubReveal';
 import { motion, useScroll, useTransform } from 'framer-motion';
 
@@ -84,6 +85,9 @@ export default function Home(): React.JSX.Element {
 
       {/* How it works - the app's own section, pinned and scroll-driven */}
       <HowItWorksSection />
+
+      {/* Features Orbit - ported from frontend-service */}
+      <FeaturesSection />
 
       {/* Feature Sections */}
       <BentoGrid />
