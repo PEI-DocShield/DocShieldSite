@@ -2,7 +2,7 @@
 title: "Meeting 1 - First Contact with Advisor(s)"
 ---
 
-# Meeting 1 — First Contact with Advisor(s)
+# Meeting 1 - First Contact with Advisor(s)
 - **Date**: 17 September, 2026
 - **Duration**: 20 min
 

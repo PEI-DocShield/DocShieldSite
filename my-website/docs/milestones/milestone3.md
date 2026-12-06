@@ -25,7 +25,7 @@ phases:
 
 ## Overview
 
-The third milestone (13 October – 3 November) focused on the legal, privacy and usability foundations of DocShield, alongside the first steps of the frontend. During this milestone, the team:
+The third milestone (13 October - 3 November) focused on the legal, privacy and usability foundations of DocShield, alongside the first steps of the frontend. During this milestone, the team:
 
 - **Mapped the data collected** by the platform and the purpose of each piece of data.
 - **Defined the anonymisation and pseudonymisation strategy**, including detection, treatment and protection of sensitive data.
@@ -59,24 +59,24 @@ The third milestone (13 October – 3 November) focused on the legal, privacy an
 
 ## The Right to Be Forgotten
 
-1. **Delete a document or workspace** – Original and anonymised files are removed from MinIO; detected entities and token vault entries are removed from PostgreSQL; the workspace encryption key is destroyed, so any leftover encrypted copy is unreadable.
-2. **Delete an account** – Removes the Keycloak identity, the User record and all its workspaces.
-3. **Automatic deletion** – `Expire_At` purges files on schedule.
-4. **Guest users** – Nothing to delete: documents live only in memory and are discarded on download or at session end.
-5. **Audit log and backups** – Audit logs are deleted or anonymised with the workspace; backups are encrypted with a fixed retention period, so deleted data expires from them.
+1. **Delete a document or workspace** - Original and anonymised files are removed from MinIO; detected entities and token vault entries are removed from PostgreSQL; the workspace encryption key is destroyed, so any leftover encrypted copy is unreadable.
+2. **Delete an account** - Removes the Keycloak identity, the User record and all its workspaces.
+3. **Automatic deletion** - `Expire_At` purges files on schedule.
+4. **Guest users** - Nothing to delete: documents live only in memory and are discarded on download or at session end.
+5. **Audit log and backups** - Audit logs are deleted or anonymised with the workspace; backups are encrypted with a fixed retention period, so deleted data expires from them.
 
 ## Privacy Policy
 
-- **Self-hosted** – Documents never leave our infrastructure (Keycloak, MinIO, PostgreSQL, spaCy, Presidio, ...).
-- **Zero tracking** – No tracking cookies, no analytics, no data sold.
-- **No model training** – Your documents train nothing.
-- **Only when legally required** – Data is disclosed only if the law demands it.
+- **Self-hosted** - Documents never leave our infrastructure (Keycloak, MinIO, PostgreSQL, spaCy, Presidio, ...).
+- **Zero tracking** - No tracking cookies, no analytics, no data sold.
+- **No model training** - Your documents train nothing.
+- **Only when legally required** - Data is disclosed only if the law demands it.
 
 ## Security Measures to Protect Data
 
 <img src={require('@site/static/milestones_imgs/m3/security_measures.png').default} alt="Security measures to protect data" />
 
-> See the full data protection and privacy documentation in **[HERE](/docs/documentation/data-protection)**
+> See the full data protection and privacy documentation in **[HERE](/docs/documentation/rgpd)**
 
 ## Licenses
 
@@ -145,7 +145,7 @@ The development team reserves the right to update or modify these terms at any t
 
 ### Tools Used
 
-1. Coblis – Color blindness simulation
+1. Coblis - Color blindness simulation
 2. Firefox DevTools
 3. WebAIM Contrast Checker
 4. NVDA (Windows)
@@ -153,25 +153,25 @@ The development team reserves the right to update or modify these terms at any t
 
 Reference: [thewcag.com](https://www.thewcag.com/)
 
-### Accessibility Matrix – Upload Step
+### Accessibility Matrix - Upload Step
 
 <img src={require('@site/static/milestones_imgs/m3/upload.png').default} alt="Upload step" />
 
 <img src={require('@site/static/milestones_imgs/m3/matrix_upload.png').default} alt="Accessibility matrix - upload step" />
 
-### Accessibility Matrix – Processing Step
+### Accessibility Matrix - Processing Step
 
 <img src={require('@site/static/milestones_imgs/m3/processing.png').default} alt="Processing step" />
 
 <img src={require('@site/static/milestones_imgs/m3/matrix_processing.png').default} alt="Accessibility matrix - processing step" />
 
-### Accessibility Matrix – Review Step
+### Accessibility Matrix - Review Step
 
 <img src={require('@site/static/milestones_imgs/m3/review.png').default} alt="Review step" />
 
 <img src={require('@site/static/milestones_imgs/m3/matrix_review.png').default} alt="Accessibility matrix - review step" />
 
-### Accessibility Matrix – Download Step
+### Accessibility Matrix - Download Step
 
 <img src={require('@site/static/milestones_imgs/m3/download.png').default} alt="Download step" />
 
@@ -181,7 +181,7 @@ Reference: [thewcag.com](https://www.thewcag.com/)
 
 ## Next Steps
 
-For the next milestone (4 November – 15 December), the team plans to work on:
+For the next milestone (4 November - 15 December), the team plans to work on:
 
 - **Frontend:** more anonymization techniques and other file format options;
 - **Backend:** PII detection;

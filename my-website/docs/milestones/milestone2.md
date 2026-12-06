@@ -24,7 +24,7 @@ phases:
 
 ## Overview
 
-The Elaboration phase (29 September – 13 October) focused on turning the vision defined in the Inception phase into a concrete, well-specified solution. During this milestone, the team:
+The Elaboration phase (29 September - 13 October) focused on turning the vision defined in the Inception phase into a concrete, well-specified solution. During this milestone, the team:
 
 - **Gathered requirements**, defining the functional and non-functional requirements of the platform.
 - **Defined personas**, representing our two main target users: the occasional user, who needs quick anonymization without creating an account, and a member of the company's DPO team, who manages large volumes of documents in a secure workspace.

@@ -34,7 +34,7 @@ const PHASES: Phase[] = [
   {
     icon: Eye,
     step: 'review',
-    text: 'Confirm, reject or add masks — you decide.',
+    text: 'Confirm, reject or add masks - you decide.',
     Visual: ReviewVisual,
   },
   {

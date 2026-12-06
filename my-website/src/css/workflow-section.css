@@ -1,5 +1,5 @@
 /* ==========================================================================
-   WorkflowSection CSS — Scroll-Driven Sticky Workflow Intro
+   WorkflowSection CSS - Scroll-Driven Sticky Workflow Intro
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -464,7 +464,7 @@
   background: rgba(255, 255, 255, 0.05);
 }
 
-/* Deepest sheet (bottom paper) — clearly fanned out to top-left & bottom-left */
+/* Deepest sheet (bottom paper) - clearly fanned out to top-left & bottom-left */
 .workflow-doc-sheet--deep {
   z-index: 1;
   background-color: #f1f5f9;
@@ -481,7 +481,7 @@
   box-shadow: 0 25px 50px -10px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.06);
 }
 
-/* Middle sheet — clearly fanned out to top-right & bottom-right */
+/* Middle sheet - clearly fanned out to top-right & bottom-right */
 .workflow-doc-sheet--mid {
   z-index: 2;
   background-color: #f8fafc;

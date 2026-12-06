@@ -99,17 +99,17 @@ export const DOCUMENTATION_FOLDERS: FolderItem[] = [
 
 export const CONSTRUCTION_FOLDERS: FolderItem[] = [
   {
-    id: 'data-protection',
-    name: 'Data Protection',
-    link: '/docs/documentation/data-protection',
+    id: 'rgpd',
+    name: 'RGPD',
+    link: '/docs/documentation/rgpd',
     badge: 'Privacy Policy • Security',
     color: '#25828e',
     accentBg: 'rgba(37, 130, 142, 0.12)',
-    description: 'Data collected and purpose, anonymisation strategy, Right to Be Forgotten and security measures.',
-    itemCount: 5,
+    description: 'Data collected and purpose, in-browser anonymisation, Right to Be Forgotten, legal basis and security measures.',
+    itemCount: 6,
     filesPreview: ['Data & Purpose', 'Right to Be Forgotten', 'Privacy Policy'],
     iconType: 'shield',
-    updatedAt: 'Updated Nov 2026',
+    updatedAt: 'Updated Dec 2026',
   },
   {
     id: 'licensing-regulation',

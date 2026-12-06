@@ -7,11 +7,11 @@ export type ReviewMode = 'automatic' | 'manual';
 export type EntityType = 'PERSON' | 'ORG' | 'DATE' | 'EMAIL' | 'PHONE' | 'ADDRESS' | 'CUSTOM';
 
 /**
- * detected  – auto-found, not yet reviewed (replacement shown)
- * confirmed – reviewer agreed with the detection (replacement shown)
- * manual    – mask added by hand (replacement shown)
- * rejected  – false positive, original text shown
- * reverted  – deliberately revealed, original text shown
+ * detected  - auto-found, not yet reviewed (replacement shown)
+ * confirmed - reviewer agreed with the detection (replacement shown)
+ * manual    - mask added by hand (replacement shown)
+ * rejected  - false positive, original text shown
+ * reverted  - deliberately revealed, original text shown
  */
 export type EntityState = 'detected' | 'confirmed' | 'manual' | 'rejected' | 'reverted';
 

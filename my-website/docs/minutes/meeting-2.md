@@ -2,7 +2,7 @@
 title: "Meeting 2 - Research and Planning"
 ---
 
-# Meeting 2 — Research and Planning
+# Meeting 2 - Research and Planning
 - **Date**: 23 septembre, 2026
 - **Duration**: 1h 30min
 

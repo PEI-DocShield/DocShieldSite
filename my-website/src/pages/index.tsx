@@ -50,7 +50,7 @@ export default function Home(): React.JSX.Element {
         }}
       />
 
-      {/* Hero Section — animated logo + phrase */}
+      {/* Hero Section - animated logo + phrase */}
       <main className="hero-custom hero-custom--animated" style={{ position: 'relative' }}>
         <motion.div 
           className="hero-content"
@@ -82,7 +82,7 @@ export default function Home(): React.JSX.Element {
         </motion.div>
       </main>
 
-      {/* How it works — the app's own section, pinned and scroll-driven */}
+      {/* How it works - the app's own section, pinned and scroll-driven */}
       <HowItWorksSection />
 
       {/* Feature Sections */}

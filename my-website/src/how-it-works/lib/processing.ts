@@ -12,13 +12,13 @@ const MANUAL_STAGES: ProcessingStage[] = ['extraction'];
 /** The stages every file goes through for the given mode. */
 export const stagesFor = (mode: AnonymizationMode) => (mode === 'manual' ? MANUAL_STAGES : AUTOMATIC_STAGES);
 
-/** Share (0–1) of a single file that is finished, from the number of completed stages. */
+/** Share (0-1) of a single file that is finished, from the number of completed stages. */
 function fileFraction(status: FileStatus, stages: ProcessingStage[]) {
   return status === 'done' ? 1 : stages.indexOf(status) / stages.length;
 }
 
 /**
- * Overall batch progress (0–100): completed stages across all files, weighted by `weights`
+ * Overall batch progress (0-100): completed stages across all files, weighted by `weights`
  * (e.g. file size). It never reads 100 until every file is `done`.
  */
 export function overallPercent(statuses: FileStatus[], weights: number[], stages: ProcessingStage[]) {
