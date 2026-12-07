@@ -18,14 +18,8 @@ const config: Config = {
   organizationName: 'PEI-DocShield',
   projectName: 'DocShieldSite',
 
-  onBrokenLinks: 'ignore',
+  onBrokenLinks: 'warn',
   onBrokenAnchors: 'warn',
-
-  markdown: {
-    mermaid: true,
-  },
-  themes: ['@docusaurus/theme-mermaid'],
-  clientModules: ['./src/clientModules/d3Transition.js'],
 
   i18n: {
     defaultLocale: 'en',
@@ -109,17 +103,6 @@ const config: Config = {
     prism: {
       theme: prismThemes.github,
       darkTheme: prismThemes.dracula,
-    },
-    mermaid: {
-      theme: {light: 'neutral', dark: 'dark'},
-      options: {
-        flowchart: {
-          htmlLabels: true,
-          nodeSpacing: 35,
-          rankSpacing: 45,
-          padding: 14,
-        },
-      },
     },
   } satisfies Preset.ThemeConfig,
 };

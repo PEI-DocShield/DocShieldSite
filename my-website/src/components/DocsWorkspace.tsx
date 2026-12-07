@@ -16,11 +16,105 @@ export interface FolderItem {
   updatedAt: string;
 }
 
+export const TRANSITION_FOLDERS: FolderItem[] = [
+  {
+    id: 'm4-architecture',
+    name: 'Architecture',
+    link: '/docs/documentation/m4/architecture',
+    badge: 'Layered Docker Stack',
+    color: '#25828e',
+    accentBg: 'rgba(37, 130, 142, 0.12)',
+    description: 'Layered self-hosted Docker architecture, Guest vs. Authenticated split, and tech stack.',
+    itemCount: 5,
+    filesPreview: ['Layered Diagram', 'Tech Stack', 'Changelog (M2)'],
+    iconType: 'layers',
+    updatedAt: 'Updated Dec 2026',
+  },
+  {
+    id: 'm4-deployment-diagram',
+    name: 'Deployment Diagram',
+    link: '/docs/documentation/m4/deployment-diagram',
+    badge: 'Interactive Topology',
+    color: '#25828e',
+    accentBg: 'rgba(37, 130, 142, 0.12)',
+    description: 'Interactive IEETA VM Docker Compose topology, network isolation, and envelope crypto.',
+    itemCount: 3,
+    filesPreview: ['Interactive SVG', 'Docker Networks', 'Changelog (M2)'],
+    iconType: 'server',
+    updatedAt: 'Updated Dec 2026',
+  },
+  {
+    id: 'm4-requirements',
+    name: 'Requirements',
+    link: '/docs/documentation/m4/requirements',
+    badge: '16 FRs • 9 NFRs',
+    color: '#25828e',
+    accentBg: 'rgba(37, 130, 142, 0.12)',
+    description: 'Updated functional and non-functional requirements for Guest and Authenticated modes.',
+    itemCount: 25,
+    filesPreview: ['Guest vs Auth', 'Docker & Crypto', 'Changelog (M2)'],
+    iconType: 'checklist',
+    updatedAt: 'Updated Dec 2026',
+  },
+  {
+    id: 'm4-use-cases',
+    name: 'Use Cases',
+    link: '/docs/documentation/m4/use-cases',
+    badge: '10 Scenarios • 2 Personas',
+    color: '#25828e',
+    accentBg: 'rgba(37, 130, 142, 0.12)',
+    description: 'Updated Guest User & Hospital Manager personas and UC01–UC10 interaction flows.',
+    itemCount: 12,
+    filesPreview: ['Updated Personas', 'UC01–UC10', 'Changelog (M2)'],
+    iconType: 'use-case',
+    updatedAt: 'Updated Dec 2026',
+  },
+  {
+    id: 'm4-data-protection',
+    name: 'Data Protection',
+    link: '/docs/documentation/m4/data-protection',
+    badge: 'GDPR • Envelope Crypto',
+    color: '#25828e',
+    accentBg: 'rgba(37, 130, 142, 0.12)',
+    description: 'Client-side Guest RAM privacy, single-host isolation, and MASTER_KEK envelope encryption.',
+    itemCount: 6,
+    filesPreview: ['Guest vs Auth', 'MASTER_KEK', 'Changelog (M3)'],
+    iconType: 'shield',
+    updatedAt: 'Updated Dec 2026',
+  },
+  {
+    id: 'm4-licensing-regulation',
+    name: 'Licensing & Regulation',
+    link: '/docs/documentation/m4/licensing-regulation',
+    badge: 'MIT • Celery • Valkey',
+    color: '#25828e',
+    accentBg: 'rgba(37, 130, 142, 0.12)',
+    description: 'Updated license stratification adding Celery (BSD-3-Clause) and marking Valkey deferred.',
+    itemCount: 4,
+    filesPreview: ['Tier 1–4 Audit', 'Valkey Deferred', 'Changelog (M3)'],
+    iconType: 'scale',
+    updatedAt: 'Updated Dec 2026',
+  },
+  {
+    id: 'm4-terms-and-conditions',
+    name: 'Terms & Conditions',
+    link: '/docs/documentation/m4/terms-and-conditions',
+    badge: '7 Clauses • Guest Mode',
+    color: '#25828e',
+    accentBg: 'rgba(37, 130, 142, 0.12)',
+    description: 'Updated terms adding browser-only Guest Mode processing and local workspace notices.',
+    itemCount: 7,
+    filesPreview: ['Guest Mode Clause', 'Liability', 'Changelog (M3)'],
+    iconType: 'document',
+    updatedAt: 'Updated Dec 2026',
+  },
+];
+
 export const DOCUMENTATION_FOLDERS: FolderItem[] = [
   {
     id: 'use-cases',
     name: 'Use Cases',
-    link: '/docs/documentation/use-cases',
+    link: '/docs/documentation/m2/use-cases',
     badge: '8 Scenarios • 2 Personas',
     color: '#25828e',
     accentBg: 'rgba(37, 130, 142, 0.12)',
@@ -33,7 +127,7 @@ export const DOCUMENTATION_FOLDERS: FolderItem[] = [
   {
     id: 'requirements',
     name: 'Requirements',
-    link: '/docs/documentation/requirements',
+    link: '/docs/documentation/m2/requirements',
     badge: '16 FRs • 9 NFRs',
     color: '#25828e',
     accentBg: 'rgba(37, 130, 142, 0.12)',
@@ -46,7 +140,7 @@ export const DOCUMENTATION_FOLDERS: FolderItem[] = [
   {
     id: 'architecture',
     name: 'Architecture',
-    link: '/docs/documentation/architecture',
+    link: '/docs/documentation/m2/architecture',
     badge: '4 Diagrams • Pipeline',
     color: '#25828e',
     accentBg: 'rgba(37, 130, 142, 0.12)',
@@ -59,7 +153,7 @@ export const DOCUMENTATION_FOLDERS: FolderItem[] = [
   {
     id: 'deployment-diagram',
     name: 'Deployment Diagram',
-    link: '/docs/documentation/deployment-diagram',
+    link: '/docs/documentation/m2/deployment-diagram',
     badge: 'UML Topology • Cloud',
     color: '#25828e',
     accentBg: 'rgba(37, 130, 142, 0.12)',
@@ -72,7 +166,7 @@ export const DOCUMENTATION_FOLDERS: FolderItem[] = [
   {
     id: 'domain-model',
     name: 'Domain Model',
-    link: '/docs/documentation/domain-model',
+    link: '/docs/documentation/m2/domain-model',
     badge: '1 ER • 6 Core Tables',
     color: '#25828e',
     accentBg: 'rgba(37, 130, 142, 0.12)',
@@ -85,7 +179,7 @@ export const DOCUMENTATION_FOLDERS: FolderItem[] = [
   {
     id: 'mockups',
     name: 'Mockups',
-    link: '/docs/documentation/mockups',
+    link: '/docs/documentation/m2/mockups',
     badge: '11 UI Screens',
     color: '#25828e',
     accentBg: 'rgba(37, 130, 142, 0.12)',
@@ -101,7 +195,7 @@ export const CONSTRUCTION_FOLDERS: FolderItem[] = [
   {
     id: 'data-protection',
     name: 'Data Protection',
-    link: '/docs/documentation/data-protection',
+    link: '/docs/documentation/m3/data-protection',
     badge: 'Privacy Policy • Security',
     color: '#25828e',
     accentBg: 'rgba(37, 130, 142, 0.12)',
@@ -114,7 +208,7 @@ export const CONSTRUCTION_FOLDERS: FolderItem[] = [
   {
     id: 'licensing-regulation',
     name: 'Licensing & Regulation',
-    link: '/docs/documentation/licensing-regulation',
+    link: '/docs/documentation/m3/licensing-regulation',
     badge: 'Licenses • AI Act',
     color: '#25828e',
     accentBg: 'rgba(37, 130, 142, 0.12)',
@@ -127,7 +221,7 @@ export const CONSTRUCTION_FOLDERS: FolderItem[] = [
   {
     id: 'terms-and-conditions',
     name: 'Terms & Conditions',
-    link: '/docs/documentation/terms-and-conditions',
+    link: '/docs/documentation/m3/terms-and-conditions',
     badge: '6 Clauses',
     color: '#25828e',
     accentBg: 'rgba(37, 130, 142, 0.12)',
@@ -140,7 +234,7 @@ export const CONSTRUCTION_FOLDERS: FolderItem[] = [
   {
     id: 'accessibility',
     name: 'Accessibility',
-    link: '/docs/documentation/accessibility',
+    link: '/docs/documentation/m3/accessibility',
     badge: '4 Matrices • 11 Issues',
     color: '#25828e',
     accentBg: 'rgba(37, 130, 142, 0.12)',
@@ -301,19 +395,19 @@ export default function DocsWorkspace(): React.JSX.Element {
     <div className="docs-workspace-wrapper">
       <div className="ws-window-frame">
         <div className="ws-drive-container">
-          {/* Phase 2: Elaboration Phase */}
+          {/* Phase 4: Transition Phase (Current) */}
           <div className="ws-phase-section">
             <div className="ws-phase-header">
               <div className="ws-phase-title-group">
-                <span className="ws-phase-badge">Phase 2</span>
-                <h3 className="ws-phase-name">Elaboration Phase</h3>
+                <span className="ws-phase-badge">Phase 4</span>
+                <h3 className="ws-phase-name">Transition Phase</h3>
                 <span className="ws-phase-sep" aria-hidden="true">•</span>
-                <span className="ws-phase-desc">Architecture baseline, formal specifications & technical models</span>
+                <span className="ws-phase-desc">Updated layered Docker architecture, interactive deployment topology, Guest vs. Authenticated specs & GDPR revisions</span>
               </div>
-              <span className="ws-phase-count">{DOCUMENTATION_FOLDERS.length} Folders</span>
+              <span className="ws-phase-count">{TRANSITION_FOLDERS.length} Folders</span>
             </div>
 
-            <FoldersGrid folders={DOCUMENTATION_FOLDERS} />
+            <FoldersGrid folders={TRANSITION_FOLDERS} />
           </div>
 
           {/* Phase 3: Construction Phase */}
@@ -331,32 +425,19 @@ export default function DocsWorkspace(): React.JSX.Element {
             <FoldersGrid folders={CONSTRUCTION_FOLDERS} />
           </div>
 
-          {/* Phase 4: Transition Phase (Future) */}
-          <div className="ws-phase-section ws-phase-section--future">
+          {/* Phase 2: Elaboration Phase */}
+          <div className="ws-phase-section">
             <div className="ws-phase-header">
               <div className="ws-phase-title-group">
-                <span className="ws-phase-badge ws-phase-badge--upcoming">Phase 4</span>
-                <h3 className="ws-phase-name">Transition Phase</h3>
+                <span className="ws-phase-badge">Phase 2</span>
+                <h3 className="ws-phase-name">Elaboration Phase</h3>
                 <span className="ws-phase-sep" aria-hidden="true">•</span>
-                <span className="ws-phase-desc">Deti4Devs, User validation, deployment manuals, operational runbooks & final handover</span>
+                <span className="ws-phase-desc">Architecture baseline, formal specifications & technical models</span>
               </div>
-              <span className="ws-phase-count ws-phase-count--upcoming">Upcoming</span>
+              <span className="ws-phase-count">{DOCUMENTATION_FOLDERS.length} Folders</span>
             </div>
 
-            <div className="ws-future-phase-card">
-              <div className="ws-future-phase-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-                  <polyline points="22 4 12 14.01 9 11.01" />
-                </svg>
-              </div>
-              <div className="ws-future-phase-info">
-                <h4 className="ws-future-phase-title">Transition Phase Documentation</h4>
-                <p className="ws-future-phase-text">
-                  To be done...
-                </p>
-              </div>
-            </div>
+            <FoldersGrid folders={DOCUMENTATION_FOLDERS} />
           </div>
         </div>
       </div>

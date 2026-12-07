@@ -65,11 +65,11 @@ Beatriz is a member of her company's DPO (Data Protection Officer) team who hand
   6. The system presents a preview interface
 - **Post-conditions**: The document is presented to the user ready to be reviewed and edited.
 
-> See the rest of the Use Cases in **[HERE](/docs/documentation/use-cases)**
+> See the rest of the Use Cases in **[HERE](/docs/documentation/m2/use-cases)**
 
 ## Requirements
 
-> See the requirements in **[HERE](/docs/documentation/requirements#milestone-2)**
+> See the requirements in **[HERE](/docs/documentation/m2/requirements)**
 
 ## Architecture
 
@@ -83,19 +83,19 @@ Beatriz is a member of her company's DPO (Data Protection Officer) team who hand
 
 <img src={require('@site/static/milestones_imgs/architecture_tec.png').default} alt="Architecture with technologies" />
 
-> See the architecture in detail in **[HERE](/docs/documentation/architecture#milestone-2)**
+> See the architecture in detail in **[HERE](/docs/documentation/m2/architecture)**
 
 ## Deployment Diagram
 
 <img src={require('@site/static/milestones_imgs/deployment.png').default} alt="Deployment Diagram" />
 
-> See the deployment diagram in detail in **[HERE](/docs/documentation/deployment-diagram#milestone-2)**
+> See the deployment diagram in detail in **[HERE](/docs/documentation/m2/deployment-diagram)**
 
 ## Domain Model
 
 <img src={require('@site/static/milestones_imgs/Domain_Model.png').default} alt="Domain Model" />
 
-> See the domain model in detail in **[HERE](/docs/documentation/domain-model)**
+> See the domain model in detail in **[HERE](/docs/documentation/m2/domain-model)**
 
 ## MockUps - Guest User
 
@@ -117,4 +117,4 @@ The major diference between Signed-in Users and Guest Users, its that the signed
 <img src={require('@site/static/milestones_imgs/workspaces/2.png').default} alt="MockUp Workspace" />
 <img src={require('@site/static/milestones_imgs/workspaces/3.png').default} alt="MockUp Workspace" />
 
-> For the complete gallery and UI flow descriptions of the mockups see in **[HERE](/docs/documentation/mockups)**
+> For the complete gallery and UI flow descriptions of the mockups see in **[HERE](/docs/documentation/m2/mockups)**

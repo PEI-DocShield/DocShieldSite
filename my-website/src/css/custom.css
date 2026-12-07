@@ -369,33 +369,24 @@ nav[aria-label="breadcrumbs"] {
   display: none !important;
 }
 
-/* Mermaid diagram container readability */
-.docusaurus-mermaid-container {
-  margin: 1.5rem 0;
-  padding: 1.25rem;
-  border-radius: 12px;
-  border: 1px solid var(--surface-border);
-  background-color: var(--surface-color);
-  overflow-x: auto;
-  text-align: center;
-}
-
-.docusaurus-mermaid-container svg {
-  max-width: 100%;
-  height: auto;
-}
-
-/* Muted dark-mode styling for collapsible <details> (e.g. Previous Milestones) */
+/* Muted dark-mode styling for collapsible <details> and version banners */
 [data-theme='dark'] details,
-[data-theme='dark'] details.alert--info {
+[data-theme='dark'] details.alert--info,
+[data-theme='dark'] .theme-admonition-info,
+[data-theme='dark'] .theme-admonition-note {
   --ifm-alert-background-color: #111827;
   --ifm-alert-background-color-highlight: rgba(37, 130, 142, 0.12);
   --ifm-alert-foreground-color: var(--text-primary);
-  --ifm-alert-border-color: rgba(255, 255, 255, 0.14);
+  --ifm-alert-border-color: rgba(37, 130, 142, 0.55);
   --docusaurus-details-decoration-color: var(--primary-color);
   background-color: #111827 !important;
-  border-color: rgba(255, 255, 255, 0.14) !important;
+  border-color: rgba(37, 130, 142, 0.45) !important;
   color: var(--text-primary) !important;
+}
+
+[data-theme='dark'] .theme-admonition-note {
+  --ifm-alert-border-color: rgba(148, 163, 184, 0.4);
+  border-color: rgba(148, 163, 184, 0.35) !important;
 }
 
 [data-theme='dark'] details > summary {
