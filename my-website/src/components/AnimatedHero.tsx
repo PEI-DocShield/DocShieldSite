@@ -20,7 +20,7 @@ export default function AnimatedHero(): React.JSX.Element {
     // After the centered entrance animation, trigger the slide-left
     const timer = setTimeout(() => {
       setPhase('sliding');
-      // Start letters while the slide is still finishing — overlap for fluidity
+      // Start letters while the slide is still finishing - overlap for fluidity
       setTimeout(() => setPhase('letters'), 400);
     }, 1325);
     return () => clearTimeout(timer);
@@ -41,7 +41,7 @@ export default function AnimatedHero(): React.JSX.Element {
     return () => clearTimeout(timer);
   }, [phase]);
 
-  // Phase 4: Encryption text — full length appears immediately,
+  // Phase 4: Encryption text - full length appears immediately,
   // all characters resolve at roughly the same time
   const scramblePhrase = useCallback(() => {
     const totalChars = PHRASE.length;

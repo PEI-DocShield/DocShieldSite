@@ -7,6 +7,7 @@ import BentoGrid from '../components/BentoGrid';
 import TeamPolaroids from '../components/TeamPolaroids';
 import AnimatedHero from '../components/AnimatedHero';
 import HowItWorksSection from '../how-it-works';
+import FeaturesSection from '../features';
 import ScrollScrubReveal from '../components/ScrollScrubReveal';
 import { motion, useScroll, useTransform } from 'framer-motion';
 
@@ -50,7 +51,7 @@ export default function Home(): React.JSX.Element {
         }}
       />
 
-      {/* Hero Section — animated logo + phrase */}
+      {/* Hero Section - animated logo + phrase */}
       <main className="hero-custom hero-custom--animated" style={{ position: 'relative' }}>
         <motion.div 
           className="hero-content"
@@ -82,8 +83,11 @@ export default function Home(): React.JSX.Element {
         </motion.div>
       </main>
 
-      {/* How it works — the app's own section, pinned and scroll-driven */}
+      {/* How it works - the app's own section, pinned and scroll-driven */}
       <HowItWorksSection />
+
+      {/* Features Orbit - ported from frontend-service */}
+      <FeaturesSection />
 
       {/* Feature Sections */}
       <BentoGrid />

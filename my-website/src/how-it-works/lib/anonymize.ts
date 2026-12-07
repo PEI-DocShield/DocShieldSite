@@ -10,7 +10,7 @@ export function isMasked(state: EntityState): boolean {
   return state === 'detected' || state === 'confirmed' || state === 'manual';
 }
 
-/** Short deterministic hash (FNV-1a) — illustrative stand-in for a salted one-way hash. */
+/** Short deterministic hash (FNV-1a) - illustrative stand-in for a salted one-way hash. */
 function shortHash(text: string): string {
   let h = 0x811c9dc5;
   for (let i = 0; i < text.length; i++) {

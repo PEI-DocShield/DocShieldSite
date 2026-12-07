@@ -26,6 +26,6 @@ Documentation updated during Milestone 4 (each document includes a changelog and
 - **[Deployment Diagram](/docs/documentation/m4/deployment-diagram)** *(updated from M2)*
 - **[Requirements](/docs/documentation/m4/requirements)** *(updated from M2)*
 - **[Use Cases](/docs/documentation/m4/use-cases)** *(updated from M2)*
-- **[Data Protection & Privacy Policy](/docs/documentation/m4/data-protection)** *(updated from M3)*
+- **[RGPD - Data Protection & Privacy Policy](/docs/documentation/m4/rgpd)** *(updated from M3)*
 - **[Licensing & Regulation](/docs/documentation/m4/licensing-regulation)** *(updated from M3)*
 - **[Terms and Conditions](/docs/documentation/m4/terms-and-conditions)** *(updated from M3)*

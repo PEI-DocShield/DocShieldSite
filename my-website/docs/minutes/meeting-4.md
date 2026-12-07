@@ -2,7 +2,7 @@
 title: "Meeting 4 - Planning M2 (with advisor(s))"
 ---
 
-# Meeting 4 — Planning M2 (with advisor(s))
+# Meeting 4 - Planning M2 (with advisor(s))
 - **Date**: 1 october, 2026
 - **Duration**: 40min
 

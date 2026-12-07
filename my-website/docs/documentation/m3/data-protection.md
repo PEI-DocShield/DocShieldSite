@@ -5,7 +5,7 @@ displayed_sidebar: null
 ---
 
 :::note[Milestone 3 Snapshot]
-This document is preserved as the **Milestone 3** historical snapshot. For the updated policy and changelog, see **[Data Protection & Privacy Policy (Milestone 4)](/docs/documentation/m4/data-protection)**.
+This document is preserved as the **Milestone 3** historical snapshot. For the updated policy and changelog, see **[RGPD - Data Protection & Privacy Policy (Milestone 4)](/docs/documentation/m4/rgpd)**.
 :::
 
 This document describes which personal data DocShield collects, why it is collected, how sensitive information is anonymised or pseudonymised, how users can exercise the Right to Be Forgotten, and which security measures protect their data, in line with the GDPR (RGPD).

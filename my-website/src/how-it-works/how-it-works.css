@@ -1,4 +1,4 @@
-/* Tailwind for the "How it works" section copied from frontend-service.
+/* Tailwind for sections copied from frontend-service ("How it works" and "Features").
    No global preflight: it would restyle the whole Docusaurus site. Instead, a reset scoped to `.ds-tw`
    neutralises Infima's element styles, and utilities are !important so they always win over Infima.
    Only the copied components are scanned, so no utility can collide with the rest of the site. */
@@ -7,6 +7,7 @@
 
 @source './components';
 @source './index.tsx';
+@source '../features';
 /* Words in comments get picked up as classes; this one would override Infima's layout container. */
 @source not inline('container');
 
@@ -53,6 +54,12 @@
     }
     100% {
       transform: scale(1);
+    }
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
     }
   }
 

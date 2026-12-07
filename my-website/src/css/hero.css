@@ -166,7 +166,7 @@
 }
 
 
-/* Wrapper — centered column */
+/* Wrapper - centered column */
 .animated-hero {
     display: flex;
     flex-direction: column;
@@ -225,7 +225,7 @@
     transform: scale(1);
 }
 
-/* Entrance animation — fade in + slight rotation */
+/* Entrance animation - fade in + slight rotation */
 @keyframes shieldEntrance {
     0% {
         opacity: 0;
@@ -265,7 +265,7 @@
     display: inline-block;
     line-height: 1;
 
-    /* start state — collapsed left, transparent, blurred */
+    /* start state - collapsed left, transparent, blurred */
     opacity: 0;
     transform: translateX(-12px);
     filter: blur(4px);

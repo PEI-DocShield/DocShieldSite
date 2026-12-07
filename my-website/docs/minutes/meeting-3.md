@@ -2,7 +2,7 @@
 title: "Meeting 3 - Research and Planning (with advisor(s))"
 ---
 
-# Meeting 3 — Research and Planning (with advisor(s))
+# Meeting 3 - Research and Planning (with advisor(s))
 - **Date**: 24 septembre, 2026
 - **Duration**: 40min
 
