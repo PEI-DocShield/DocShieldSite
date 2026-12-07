@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Link from '@docusaurus/Link';
 import '../css/docs-workspace.css';
 
@@ -390,55 +390,97 @@ function FoldersGrid({ folders }: { folders: FolderItem[] }): React.JSX.Element 
   );
 }
 
+interface PhaseConfig {
+  id: string;
+  badge: string;
+  name: string;
+  description: string;
+  folders: FolderItem[];
+  defaultOpen: boolean;
+}
+
+const PHASES: PhaseConfig[] = [
+  {
+    id: 'phase-4',
+    badge: 'Phase 4',
+    name: 'Transition Phase',
+    description: 'Layered Docker architecture, deployment topology & updated specs',
+    folders: TRANSITION_FOLDERS,
+    defaultOpen: true,
+  },
+  {
+    id: 'phase-3',
+    badge: 'Phase 3',
+    name: 'Construction Phase',
+    description: 'Data protection, licensing, terms of use & accessibility',
+    folders: CONSTRUCTION_FOLDERS,
+    defaultOpen: false,
+  },
+  {
+    id: 'phase-2',
+    badge: 'Phase 2',
+    name: 'Elaboration Phase',
+    description: 'Architecture baseline, formal specifications & technical models',
+    folders: DOCUMENTATION_FOLDERS,
+    defaultOpen: false,
+  },
+];
+
 export default function DocsWorkspace(): React.JSX.Element {
+  const [openPhases, setOpenPhases] = useState<Record<string, boolean>>(() =>
+    Object.fromEntries(PHASES.map((phase) => [phase.id, phase.defaultOpen])),
+  );
+
+  const togglePhase = (id: string) => {
+    setOpenPhases((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
   return (
     <div className="docs-workspace-wrapper">
       <div className="ws-window-frame">
         <div className="ws-drive-container">
-          {/* Phase 4: Transition Phase (Current) */}
-          <div className="ws-phase-section">
-            <div className="ws-phase-header">
-              <div className="ws-phase-title-group">
-                <span className="ws-phase-badge">Phase 4</span>
-                <h3 className="ws-phase-name">Transition Phase</h3>
-                <span className="ws-phase-sep" aria-hidden="true">•</span>
-                <span className="ws-phase-desc">Updated layered Docker architecture, interactive deployment topology, Guest vs. Authenticated specs & GDPR revisions</span>
+          {PHASES.map((phase) => {
+            const isOpen = Boolean(openPhases[phase.id]);
+            return (
+              <div
+                key={phase.id}
+                className={`ws-phase-section ${isOpen ? '' : 'ws-phase-section--collapsed'}`}
+              >
+                <button
+                  type="button"
+                  className="ws-phase-header ws-phase-toggle"
+                  aria-expanded={isOpen}
+                  onClick={() => togglePhase(phase.id)}
+                >
+                  <div className="ws-phase-title-group">
+                    <span className="ws-phase-badge">{phase.badge}</span>
+                    <h3 className="ws-phase-name">{phase.name}</h3>
+                    <span className="ws-phase-sep" aria-hidden="true">•</span>
+                    <span className="ws-phase-desc">{phase.description}</span>
+                  </div>
+                  <div className="ws-phase-meta-group">
+                    <span className="ws-phase-count">{phase.folders.length} Folders</span>
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="18"
+                      height="18"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                      className={`ws-phase-chevron ${isOpen ? 'ws-phase-chevron--open' : ''}`}
+                    >
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </div>
+                </button>
+
+                {isOpen && <FoldersGrid folders={phase.folders} />}
               </div>
-              <span className="ws-phase-count">{TRANSITION_FOLDERS.length} Folders</span>
-            </div>
-
-            <FoldersGrid folders={TRANSITION_FOLDERS} />
-          </div>
-
-          {/* Phase 3: Construction Phase */}
-          <div className="ws-phase-section">
-            <div className="ws-phase-header">
-              <div className="ws-phase-title-group">
-                <span className="ws-phase-badge">Phase 3</span>
-                <h3 className="ws-phase-name">Construction Phase</h3>
-                <span className="ws-phase-sep" aria-hidden="true">•</span>
-                <span className="ws-phase-desc">Data protection, licensing, terms of use & accessibility</span>
-              </div>
-              <span className="ws-phase-count">{CONSTRUCTION_FOLDERS.length} Folders</span>
-            </div>
-
-            <FoldersGrid folders={CONSTRUCTION_FOLDERS} />
-          </div>
-
-          {/* Phase 2: Elaboration Phase */}
-          <div className="ws-phase-section">
-            <div className="ws-phase-header">
-              <div className="ws-phase-title-group">
-                <span className="ws-phase-badge">Phase 2</span>
-                <h3 className="ws-phase-name">Elaboration Phase</h3>
-                <span className="ws-phase-sep" aria-hidden="true">•</span>
-                <span className="ws-phase-desc">Architecture baseline, formal specifications & technical models</span>
-              </div>
-              <span className="ws-phase-count">{DOCUMENTATION_FOLDERS.length} Folders</span>
-            </div>
-
-            <FoldersGrid folders={DOCUMENTATION_FOLDERS} />
-          </div>
+            );
+          })}
         </div>
       </div>
     </div>
