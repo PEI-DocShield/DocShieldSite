@@ -95,16 +95,16 @@ const NODES: Record<NodeId, ComponentNode> = {
   keycloak: {
     id: 'keycloak',
     name: 'keycloak',
-    subtitle: 'idp (OIDC / PKCE · RBAC)',
+    subtitle: 'idp (OIDC · RBAC)',
     badge: 'Boundary',
     icon: KeyRound,
     flows: ['authenticated'],
     network: 'edge-net + internal-net',
     tech: 'Keycloak (Apache 2.0)',
     summary:
-      'Self-hosted Identity Provider managing user registration, login, OIDC/PKCE authentication, JWT issuance, and RBAC.',
+      'Self-hosted Identity Provider managing user registration, login, OIDC authentication, JWT issuance, and RBAC.',
     details: [
-      'Stores user credentials exclusively in keycloak db—passwords are never duplicated in docshield db.',
+      'Manages user authentication and credentials separately from the DocShield application database.',
       'Admin console (/auth/admin) is blocked externally at NGINX in production.',
       'Exposes JWKS and Admin API internally to fastAPI.',
     ],
@@ -129,17 +129,17 @@ const NODES: Record<NodeId, ComponentNode> = {
   rabbitmq: {
     id: 'rabbitmq',
     name: 'rabbitMQ',
-    subtitle: 'message broker (+ DLQ)',
+    subtitle: 'message broker (AMQP)',
     badge: 'MPL 2.0',
     icon: MessageSquare,
     flows: ['authenticated'],
     network: 'internal-net (internal: true)',
-    tech: 'RabbitMQ + Dead-Letter Queue (AMQP)',
+    tech: 'RabbitMQ (AMQP)',
     summary:
       'Asynchronous message broker decoupling HTTP ingestion from heavy OCR/NLP processing using job_id references only.',
     details: [
       'Carries only job_id metadata—no document payloads transit the queue.',
-      'Dead-Letter Queue (DLQ) isolates failed tasks so workspace data is never corrupted.',
+      'Ensures reliable task delivery and retries without corrupting workspace state.',
       'AMQP protocol boundary keeps MPL-2.0 cleanly isolated from MIT application code.',
     ],
   },
@@ -163,16 +163,15 @@ const NODES: Record<NodeId, ComponentNode> = {
   postgres: {
     id: 'postgres',
     name: 'postgreSQL 17',
-    subtitle: 'keycloak db · docshield db',
-    badge: '1 Container · 2 DBs',
+    subtitle: 'docshield db',
+    badge: 'PostgreSQL 17',
     icon: Database,
     flows: ['authenticated'],
     network: 'internal-net (internal: true)',
     tech: 'PostgreSQL 17',
     summary:
-      'Single PostgreSQL 17 container hosting two logically isolated databases with separate credentials.',
+      'Self-hosted PostgreSQL 17 relational database storing DocShield application metadata, wrapped DEKs, encrypted token vault entries, and audit logs.',
     details: [
-      'keycloak db (kc_user): Keycloak realm configuration, users, and sessions.',
       'docshield db (app_user): Workspaces, document metadata, wrapped per-workspace DEKs, AES-256-GCM token vault entries, and audit logs.',
       'Deleting a workspace removes its wrapped DEK, cryptographically shredding its data (GDPR Right to Be Forgotten).',
     ],
@@ -257,24 +256,13 @@ const EDGES: EdgeDef[] = [
     flows: ['authenticated'],
   },
   {
-    id: 'keycloak-postgres',
-    from: 'keycloak',
-    to: 'postgres',
-    d: 'M 582 149 L 962 149',
-    label: 'keycloak db',
-    labelX: 772,
-    labelY: 138,
-    bidirectional: true,
-    flows: ['authenticated'],
-  },
-  {
     id: 'api-postgres',
     from: 'api',
     to: 'postgres',
-    d: 'M 554 266 L 554 236 L 962 236',
+    d: 'M 554 266 L 554 226 L 962 226',
     label: 'docshield db',
     labelX: 772,
-    labelY: 225,
+    labelY: 215,
     bidirectional: true,
     flows: ['authenticated'],
   },
@@ -670,14 +658,8 @@ export default function DeploymentDiagram(): React.JSX.Element {
             </text>
 
             <rect x="264" y="148" width="122" height="100" rx="8" className={styles.innerBox} />
-            <text x="325" y="191" textAnchor="middle" className={styles.innerTitle}>
+            <text x="325" y="203" textAnchor="middle" className={styles.innerTitle}>
               reverse_proxy
-            </text>
-            <text x="325" y="209" textAnchor="middle" className={styles.innerSub}>
-              TLS 1.3 · ≤25 MB
-            </text>
-            <text x="325" y="225" textAnchor="middle" className={styles.innerSub}>
-              blocks /auth/admin
             </text>
 
             <line
@@ -691,14 +673,8 @@ export default function DeploymentDiagram(): React.JSX.Element {
             />
 
             <rect x="264" y="298" width="122" height="100" rx="8" className={styles.innerBox} />
-            <text x="325" y="340" textAnchor="middle" className={styles.innerTitle}>
+            <text x="325" y="353" textAnchor="middle" className={styles.innerTitle}>
               web_server
-            </text>
-            <text x="325" y="358" textAnchor="middle" className={styles.innerSub}>
-              prod: /dist SPA
-            </text>
-            <text x="325" y="374" textAnchor="middle" className={styles.innerSub}>
-              dev: Vite HMR
             </text>
           </g>
 
@@ -714,7 +690,7 @@ export default function DeploymentDiagram(): React.JSX.Element {
               idp
             </text>
             <text x="514" y="177" textAnchor="middle" className={styles.innerSub}>
-              OIDC / PKCE · RBAC
+              OIDC · RBAC
             </text>
           </g>
 
@@ -752,7 +728,7 @@ export default function DeploymentDiagram(): React.JSX.Element {
               broker
             </text>
             <text x="695" y="378" textAnchor="middle" className={styles.innerSub}>
-              job_id + DLQ
+              job_id
             </text>
           </g>
 
@@ -777,13 +753,12 @@ export default function DeploymentDiagram(): React.JSX.Element {
 
           {/* 7. postgreSQL */}
           <g {...bindNode('postgres')}>
-            <rect x="962" y="84" width="130" height="214" rx="12" className={styles.containerBox} />
-            <rect x="962" y="84" width="130" height="28" rx="12" className={styles.containerHeader} />
-            <text x="1027" y="103" textAnchor="middle" className={styles.containerTitle}>
+            <rect x="962" y="156" width="130" height="140" rx="12" className={styles.containerBox} />
+            <rect x="962" y="156" width="130" height="28" rx="12" className={styles.containerHeader} />
+            <text x="1027" y="175" textAnchor="middle" className={styles.containerTitle}>
               postgreSQL 17
             </text>
-            <Cylinder x={978} y={124} w={98} h={70} label="keycloak db" sublabel="kc_user" />
-            <Cylinder x={978} y={210} w={98} h={74} label="docshield db" sublabel="app_user" />
+            <Cylinder x={978} y={198} w={98} h={82} label="docshield db" sublabel="app_user" />
           </g>
 
           {/* 8. seaweedFS */}

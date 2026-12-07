@@ -12,9 +12,10 @@ This document updates the **[Milestone 2 Architecture](/docs/documentation/m2/ar
 
 ## Changelog from Milestone 2
 
-- **Consolidated into a layered, self-hosted Docker architecture** (Proxy & Web Server → Presentation → Business Logic → Data Persistence + IAM + Security & Key Management), replacing the M2 API Gateway / microservices layout.
-- **Introduced Guest vs. Authenticated split:** Guest Mode executes 100% client-side in browser memory (TypeScript engine, zero server persistence); Authenticated Mode uses an asynchronous backend pipeline (`FastAPI` → `RabbitMQ` + DLQ → `Celery` worker).
-- **Updated technology stack:** Upgraded Python 3.11 → **Python 3.12**, replaced **MinIO** (AGPLv3) with **SeaweedFS S3** (BSD, S3 auth enabled), standardized on **PostgreSQL 17** (single container, 2 isolated DBs), and added **Docker Secrets (`MASTER_KEK`)** for app-level AES-256-GCM envelope encryption.
+- **Consolidated into a layered, self-hosted Docker architecture** (Proxy & Web Server → Presentation → Serverless Functions → Business Logic → Data Persistence + IAM + Security & Key Management), replacing the M2 API Gateway / microservices layout.
+- **Separated Serverless Functions (In-Browser Guest Mode):** Extracted the client-side browser anonymisation engine (TypeScript, PDFium, self-served ONNX NER in Web Workers, zero server persistence) into its own dedicated **Serverless Functions** layer.
+- **Split Business Logic into two backend workflows:** Separated the asynchronous **Anonymisation API** (`FastAPI` → `RabbitMQ` → `Celery` worker) from the **Workspace Service** workflow (workspace CRUD, review, selective token reversion, audit log, and GDPR deletion).
+- **Updated technology stack:** Upgraded Python 3.11 → **Python 3.12**, replaced **MinIO** (AGPLv3) with **SeaweedFS S3** (BSD, S3 auth enabled), standardized on **PostgreSQL 17** (`docshield` DB), and added **Docker Secrets (`MASTER_KEK`)** for app-level AES-256-GCM envelope encryption.
 - **Replaced M2 static diagrams** with the updated layered architecture diagram (`architecture_layered.svg`).
 
 ---
@@ -29,25 +30,29 @@ DocShield uses a **layered, self-hosted Docker architecture** with a strict spli
 
 ### Architectural Layers & Technology Stack
 
-1. **Client Side (Browser — Untrusted Network)**
-   - **Web App**: React, TypeScript, and Tailwind CSS Single-Page Application (SPA).
-   - **Guest Mode Engine**: Lightweight TypeScript PII detection and anonymization running **100% client-side in browser memory** with zero server persistence and a simplified UI (no full editing toolbox; users can add additional redactions and export locally).
+1. **Presentation Layer**
+   - **Frontend SPA**: React, TypeScript, and Tailwind CSS Single-Page Application serving both the Guest Mode UI (simplified redaction view) and Authenticated Mode workspace UI.
    - **Browser Extensions (Planned)**: Chrome and Firefox Manifest V3 extensions reusing the same client-side TypeScript engine.
 
-2. **Edge / Reverse Proxy Layer (`edge-net`)**
+2. **Serverless Functions (In-Browser Guest Mode)**
+   - **In-Browser Engine**: Dedicated client-side TypeScript engine running **100% in browser RAM** via Web Workers (**PDFium** + rules/dictionaries + self-served **ONNX NER** model), performing lightweight anonymisation and local `.dsw` export with zero server transmission or persistence.
+
+3. **Proxy & Web Server (`edge-net`)**
    - **NGINX**: Single entry point exposing `:80` / `:443`. In `prod`, terminates TLS 1.3, serves the compiled React `/dist` bundle, proxies `/api` and `/auth`, enforces the **25 MB** upload limit, and blocks `/auth/admin`. In `dev`, runs over HTTP alongside the **Vite Dev Server** for Hot Module Replacement (HMR).
 
-3. **Identity & Access Management (Boundary Service)**
-   - **Keycloak**: Handles user registration, login, OIDC / PKCE flows, JWT issuance, and RBAC for authenticated users. Bridges `edge-net` and `internal-net`.
+4. **Identity & Access Management (IAM)**
+   - **Keycloak**: Handles user registration, login, OIDC authentication, JWT issuance, and RBAC for authenticated users.
 
-4. **Business Logic Layer (`backend-service`, Python 3.12 shared image)**
-   - **`backend-api` (FastAPI)**: Validates Keycloak JWTs (JWKS), handles synchronous document ingestion (≤ 25 MB, no custom pre-encryption compression), performs app-level AES-256-GCM envelope encryption (`MASTER_KEK` via Docker Secret), manages workspaces, interactive review, selective token reversion, and audit logs.
-   - **`backend-worker` (Celery)**: Runs with `--concurrency=1` and `acks_late=True`, consuming `job_id` messages from RabbitMQ. Bundles OCR (Tesseract), document parsers (`pdfplumber`, `pypdf`, `pdfminer.six`), and NLP/NER models (Presidio, spaCy, regex rules) directly in the image for offline, self-hosted execution.
+5. **Business Logic Layer (`backend-service`, Python 3.12 shared image)**
+   - **Anonymisation API (`FastAPI`)**: Validates Keycloak JWTs (JWKS), handles synchronous document ingestion (≤ 25 MB, no custom pre-encryption compression), performs app-level AES-256-GCM envelope encryption (`MASTER_KEK` via Docker Secret), and dispatches jobs to RabbitMQ.
+   - **Workspace Service (`FastAPI`)**: Handles the authenticated workspace workflow — workspace CRUD, interactive review, selective token reversion, append-only audit logging, and GDPR deletion (crypto-shredding).
+   - **Message Broker (`RabbitMQ`)**: Decouples ingestion from heavy OCR/NLP processing; messages carry only `job_id` references (never raw document content).
+   - **Celery Worker (`backend-worker`)**: Runs with `--concurrency=1` and `acks_late=True`, consuming `job_id` messages from RabbitMQ. Bundles OCR (Tesseract), document parsers (`pdfplumber`, `pypdf`, `pdfminer.six`), and NLP/NER models (Presidio, spaCy, regex rules) directly in the image for offline, self-hosted execution.
 
-5. **Data Persistence & Messaging Layer (`internal-net`, `internal: true`)**
-   - **RabbitMQ (+ Dead-Letter Queue)**: Decouples ingestion from heavy OCR/NLP processing; messages carry only `job_id` references (never raw document content).
-   - **PostgreSQL 17**: Single container hosting two isolated databases — `keycloak` (`kc_user`) for IAM state and `docshield` (`app_user`) for workspaces, document metadata, wrapped per-workspace DEKs, encrypted token vaults, and audit logs.
+6. **Data Persistence & Security Layer (`internal-net`, `internal: true`)**
+   - **PostgreSQL 17 (`docshield` DB)**: Stores workspaces, document metadata, wrapped per-workspace DEKs, encrypted token vaults, and audit logs.
    - **SeaweedFS S3**: Object storage with S3 authentication enabled, storing AES-256-GCM encrypted raw and anonymised documents.
+   - **Docker Secrets (`MASTER_KEK`)**: Mounted exclusively into API and Worker containers to wrap/unwrap per-workspace DEKs.
 
 ### Authenticated Processing Lifecycle
 
