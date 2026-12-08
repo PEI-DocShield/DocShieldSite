@@ -54,4 +54,4 @@ These Terms and Conditions shall be governed by and construed in accordance with
 
 ## 7. Changes to the Terms
 
-The development team reserves the right to update or modify these terms at any time. In the event of substantial changes, users will be notified via a notice on the main dashboard with advance notice.
+The development team reserves the right to update or modify these terms at any time. In the event of substantial changes, users will be notified via a notice on the main dashboard with 1 month of advance.
