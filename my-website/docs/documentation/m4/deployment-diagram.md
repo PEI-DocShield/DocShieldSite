@@ -33,7 +33,7 @@ DocShield is deployed as a **self-hosted Docker Compose stack** supporting separ
 ## Infrastructure Specifications
 
 ### 1. Client Execution & Edge Layer (`edge-net`)
-- **Production (`prod`)**: A single **NGINX** container terminates **HTTPS / TLS 1.3** on ports `:80` / `:443`, serves the compiled React `/dist` Single-Page Application (SPA), reverse-proxies `/api` to `backend-api` and `/auth` to `keycloak`, enforces a **25 MB** maximum upload size, and blocks `/auth/admin` from external access.
+- **Production (`prod`)**: A single **NGINX** container terminates **HTTPS / TLS 1.3** on ports `:80` / `:443`, serves the compiled React `/dist` Single-Page Application (SPA), reverse-proxies `/api` to `backend-api` and `/auth` to `keycloak`, enforces a **configurable max file size**, and blocks `/auth/admin` from external access.
 - **Development (`dev`)**: NGINX runs over HTTP and proxies `/` and HMR WebSockets to a **Vite** dev container.
 - **Guest Mode Execution**: For unauthenticated guest users, PII detection and anonymization execute **100% client-side in browser RAM**. Documents never leave the user's device and are never transmitted to or stored on the Docker host.
 
@@ -44,7 +44,7 @@ DocShield is deployed as a **self-hosted Docker Compose stack** supporting separ
 
 ### 3. Application & Processing Tier (`backend-service`)
 Built from a shared **Python 3.12** container image split into two runtime roles:
-- **`backend-api` (FastAPI)** *(attached to `edge-net` + `internal-net`)*: Verifies Keycloak JWTs (JWKS), handles upload ingestion (**Validation**, **Format Routing**, and **Encrypt Original** into SeaweedFS S3, ≤ 25 MB), dispatches `job_id` to RabbitMQ, and serves **Workspaces & Delivery** (opening workspaces, interactive review, selective token reversion, audit logs, and sanitised downloads).
+- **`backend-api` (FastAPI)** *(attached to `edge-net` + `internal-net`)*: Verifies Keycloak JWTs (JWKS), handles upload ingestion (**Validation**, **Format Routing**, and **Encrypt Original** into SeaweedFS S3, within the configurable max file size), dispatches `job_id` to RabbitMQ, and serves **Workspaces & Delivery** (opening workspaces, interactive review, selective token reversion, audit logs, and sanitised downloads).
 - **`backend-worker` (Celery)** *(attached to `internal-net` only)*: Runs with `--concurrency=1` and `acks_late=True`, consuming `job_id` references from RabbitMQ through the 4-stage offline pipeline (**1. Ingestion Extraction** with format parsers/OCR/layout → **2. PII Detection** with Presidio/spaCy/regex → **3. Anonymization** → **4. Save** encrypted output & metadata).
 
 ### 4. Message Broker (`rabbitmq`)

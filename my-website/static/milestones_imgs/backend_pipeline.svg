@@ -48,7 +48,7 @@
   
     <rect x="96" y="120" width="132" height="68" rx="7" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.25"/>
     <text x="162" y="151" text-anchor="middle" class="item-title">Validation</text>
-    <text x="162" y="166" text-anchor="middle" class="item-sub">MIME · ≤25 MB · SHA</text>
+    <text x="162" y="166" text-anchor="middle" class="item-sub">MIME · Max Size · SHA</text>
   
   
     <rect x="245" y="120" width="124" height="68" rx="7" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.25"/>

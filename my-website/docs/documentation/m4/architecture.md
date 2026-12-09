@@ -68,14 +68,14 @@ Zooming inside the **Business Logic Layer**, heavy CPU/ML work is isolated in th
    - **In-Browser Anonymiser**: Dedicated client-side TypeScript engine running **100% in browser RAM** via Web Workers (**PDF-LIB**, **PDFium**, **STDNUM** rules/dictionaries, and self-served **Hugging Face ONNX NER** model), performing lightweight anonymisation and local `.dsw` export with zero server transmission or persistence.
 
 3. **Proxy & Web Server (`edge-net`)**
-   - **Reverse Proxy (`NGINX`)**: Single public entry point exposing `:80` / `:443`. In `prod`, terminates TLS 1.3, routes traffic to the Web Application, `/api`, and `/auth`, enforces the **25 MB** upload limit, and blocks `/auth/admin`. In `dev`, runs over HTTP alongside the **Vite Dev Server** for Hot Module Replacement (HMR).
+   - **Reverse Proxy (`NGINX`)**: Single public entry point exposing `:80` / `:443`. In `prod`, terminates TLS 1.3, routes traffic to the Web Application, `/api`, and `/auth`, enforces a **configurable max file size** upload limit, and blocks `/auth/admin`. In `dev`, runs over HTTP alongside the **Vite Dev Server** for Hot Module Replacement (HMR).
 
 4. **Identity & Access Management (IAM — MS4+)**
    - **Identity Provider (`Keycloak`)**: Handles user registration, login, OIDC authentication, JWT issuance, and RBAC for authenticated users.
 
 5. **Business Logic Layer (`backend-service`, Python 3.12 shared image — MS4+)**
    - **Backend API (`FastAPI`)**:
-     - *Ingestion (Upload & Dispatch)*: Validates Keycloak JWTs (JWKS), MIME type, SHA-256 fingerprint, and ≤ 25 MB limit, routes by format, encrypts the original file with the workspace DEK (`MASTER_KEK` via Docker Secret) into SeaweedFS S3, creates the job metadata row in PostgreSQL, and enqueues `job_id` into RabbitMQ.
+     - *Ingestion (Upload & Dispatch)*: Validates Keycloak JWTs (JWKS), MIME type, SHA-256 fingerprint, and configurable max file size, routes by format, encrypts the original file with the workspace DEK (`MASTER_KEK` via Docker Secret) into SeaweedFS S3, creates the job metadata row in PostgreSQL, and enqueues `job_id` into RabbitMQ.
      - *Workspaces & Delivery*: Handles **opening existing workspaces** (loading workspace metadata, documents, entities, and audit logs from PostgreSQL and decrypting previews from SeaweedFS S3), interactive review overrides, selective token reversion, append-only audit logging, final sanitised delivery, and GDPR deletion (crypto-shredding + Keycloak Admin API).
    - **Message Broker (`RabbitMQ`)**: Decouples ingestion from heavy OCR/NLP processing; messages carry only `job_id` references (never raw document content).
    - **Processing Worker (`Celery`)**: Runs with `--concurrency=1` and `acks_late=True`, executing the four offline stages:
@@ -91,7 +91,7 @@ Zooming inside the **Business Logic Layer**, heavy CPU/ML work is isolated in th
 
 ### Authenticated Processing & Workspace Lifecycles (MS4+)
 
-1. **Ingestion — Upload & Dispatch (Backend API)**: Authenticated upload (≤ 25 MB) via NGINX → `Validation` (JWT, MIME, SHA-256), `Format Routing`, and `Encrypt Original` into SeaweedFS S3 + job metadata row in PostgreSQL, then enqueues `job_id` into RabbitMQ.
+1. **Ingestion — Upload & Dispatch (Backend API)**: Authenticated upload (within the configurable max file size) via NGINX → `Validation` (JWT, MIME, SHA-256), `Format Routing`, and `Encrypt Original` into SeaweedFS S3 + job metadata row in PostgreSQL, then enqueues `job_id` into RabbitMQ.
 2. **Ingestion — Extraction (Processing Worker)**: Consumes `job_id` (`acks_late`), decrypts the raw file in memory, and runs `Format Parsers`, `Text Extraction & OCR`, and `Layout & Coordinates` extraction.
 3. **PII Detection & Anonymization (Processing Worker)**: Runs `NLP` (Presidio / spaCy) + `Regex & Dictionaries`, then applies `Replacement`, `Suppression`, `Hashing`, or `Tokenization`.
 4. **Save (Processing Worker)**: Runs `Envelope Encryption` (workspace DEK wrapped with `MASTER_KEK`), persists metadata, detected entities, and encrypted token vault entries in PostgreSQL 17, and stores the encrypted sanitised output in SeaweedFS S3.

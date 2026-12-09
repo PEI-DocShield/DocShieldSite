@@ -13,7 +13,7 @@ This document updates the **[Milestone 2 Use Cases](/docs/documentation/m2/use-c
 ## Changelog from Milestone 2
 
 - **Updated Personas:** Renamed *The Occasional User - Francisco* to **The Guest User - Francisco** (reflecting 100% client-side Guest Mode) and replaced *The Company's DPO Team Member - Beatriz* with **The Hospital Manager - Beatriz** (handling high volumes of sensitive patient files).
-- **Aligned `UC01`–`UC08` with the layered architecture:** Split `UC01` into client-side Guest Mode (PDF/TXT) vs. async Authenticated Mode (≤ 25 MB, SeaweedFS S3, RabbitMQ, Celery OCR/Presidio/spaCy); restricted manual mode (`UC02`), low-confidence alert triage (`UC04`), and reversibility (`UC05`) to Authenticated Users; clarified guest vs. authenticated review tools in `UC03`; updated `UC07` to remove stale server `tmpfs` and document optional password encryption; added exception flows.
+- **Aligned `UC01`–`UC08` with the layered architecture:** Split `UC01` into client-side Guest Mode (PDF/TXT) vs. async Authenticated Mode (configurable max file size, SeaweedFS S3, RabbitMQ, Celery OCR/Presidio/spaCy); restricted manual mode (`UC02`), low-confidence alert triage (`UC04`), and reversibility (`UC05`) to Authenticated Users; clarified guest vs. authenticated review tools in `UC03`; updated `UC07` to remove stale server `tmpfs` and document optional password encryption; added exception flows.
 - **Added `UC09` and `UC10`:** Documented **Export Sanitised Document** (`UC09`) and **Delete Document, Workspace, or Account — GDPR Right to Be Forgotten** (`UC10`).
 
 ---
@@ -49,21 +49,21 @@ Beatriz is a hospital manager who handles large volumes of sensitive patient fil
 **As a** user, **I want to** load or upload a document, **so that** the system can automatically process, extract, and mask sensitive information.
 
 - **Actor**: Guest User or Authenticated User
-- **Pre-conditions**: The user has a valid document (**PDF or TXT** in client-side Guest Mode / MS4 MVP; **PDF, DOCX, or TXT** including scanned PDFs ≤ 25 MB in Authenticated Mode / MS4+ when signed in via Keycloak).
+- **Pre-conditions**: The user has a valid document (**PDF or TXT** in client-side Guest Mode / MS4 MVP; **PDF, DOCX, or TXT** including scanned PDFs within the configurable max file size in Authenticated Mode / MS4+ when signed in via Keycloak).
 - **Main Flow (Guest Mode — Client-Side)**:
   1. The guest selects a document via the web interface.
   2. The client-side TypeScript engine extracts text and runs lightweight PII detection **100% in browser RAM** (documents never leave the user's device).
   3. The engine applies the chosen masking method in memory without creating a server-side reversibility vault.
   4. The system presents the simplified guest review interface.
 - **Main Flow (Authenticated Mode — Async Backend Pipeline)**:
-  1. The authenticated user selects and uploads a file (≤ 25 MB) via NGINX (HTTPS / TLS 1.3) to **Backend API** (`FastAPI`).
+  1. The authenticated user selects and uploads a file (within the configurable max file size) via NGINX (HTTPS / TLS 1.3) to **Backend API** (`FastAPI`).
   2. **Backend API** (*Ingestion — Upload & Dispatch*) validates the JWT (Keycloak JWKS), MIME type, and SHA-256 fingerprint, routes by format, encrypts the original file using the workspace DEK (AES-256-GCM envelope encryption) into **SeaweedFS S3**, records the job metadata in **PostgreSQL 17**, and enqueues a `job_id` in **RabbitMQ**.
   3. **Processing Worker** (`Celery`, `--concurrency=1`, `acks_late=True`) consumes the `job_id`, decrypts the raw file in memory, and runs *Ingestion (Extract)* (`Format Parsers`, `Text Extraction & OCR`, `Layout & Coordinates`) followed by *PII Detection* (`NLP` Presidio/spaCy + `Regex & Dictionaries`).
   4. The worker applies *Anonymization* (`Replacement`, `Suppression`, `Hashing`, or `Tokenization`) and *Save* (encrypting and storing the sanitised output in SeaweedFS S3, and persisting metadata, detected entities, and encrypted token vault entries in **PostgreSQL 17**).
   5. The web interface presents the processed document ready for interactive review.
 - **Alternative / Exception Flows**:
   - *Password-protected, damaged, or scanned PDF (Guest Mode):* The browser engine refuses the file locally with a clear message (scanned PDFs require server-side OCR in Authenticated Mode / MS4+).
-  - *File exceeds 25 MB or unsupported MIME type (Authenticated):* NGINX / `backend-api` rejects the upload with a clear validation error without persisting data.
+  - *File exceeds the configured max file size or unsupported MIME type (Authenticated):* NGINX / `backend-api` rejects the upload with a clear validation error without persisting data.
   - *Worker processing error (Authenticated):* Celery retries the task (`acks_late`), and if it still fails, marks the job as failed without corrupting workspace state and notifies the user.
 - **Post-conditions**: The document is presented to the user ready to be reviewed and exported.
 
@@ -72,7 +72,7 @@ Beatriz is a hospital manager who handles large volumes of sensitive patient fil
 **As an** authenticated user, **I want to** load a document without running automated detection, **so that I** can manually choose exactly what is anonymized.
 
 - **Actor**: Authenticated User *(Manual mode requires an account and is targeted for MS4+; guests use automatic anonymization in `UC01` and can select additional text to protect during review)*
-- **Pre-conditions**: The user is authenticated via Keycloak and has a valid document (PDF, DOCX, or TXT ≤ 25 MB).
+- **Pre-conditions**: The user is authenticated via Keycloak and has a valid document (PDF, DOCX, or TXT within the configurable max file size).
 - **Main Flow**:
   1. The authenticated user selects a document and chooses the **"Manual Anonymization"** option.
   2. The system **bypasses the automated NLP/regex detection step entirely** (aligned with `FR04`): `backend-api` validates, encrypts, and stores the document inside the user's workspace without dispatching an NLP detection job.

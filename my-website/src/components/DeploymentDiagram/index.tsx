@@ -88,7 +88,7 @@ const NODES: Record<NodeId, ComponentNode> = {
     summary:
       'Single public entry point into the VM. Serves the compiled React SPA and reverse-proxies /api and /auth traffic.',
     details: [
-      'reverse_proxy: Terminates TLS 1.3 in prod, routes /api to fastAPI and /auth to keycloak, enforces 25 MB upload limit, and blocks /auth/admin externally.',
+      'reverse_proxy: Terminates TLS 1.3 in prod, routes /api to fastAPI and /auth to keycloak, enforces a configurable max file size, and blocks /auth/admin externally.',
       'web_server: Serves compiled React /dist static bundle in prod (or proxies / + HMR WebSockets to Vite in dev).',
     ],
   },
@@ -121,7 +121,7 @@ const NODES: Record<NodeId, ComponentNode> = {
     summary:
       'Handles upload Ingestion (Validation, Format Routing, Encrypt Original) and synchronous Workspaces & Delivery (Open Workspace, Review & Revert, Delivery).',
     details: [
-      'Ingestion: Validates JWTs, MIME types, ≤ 25 MB size, and SHA-256 checksums, routes by format, encrypts original files with workspace DEKs into SeaweedFS S3, and enqueues job_id in RabbitMQ.',
+      'Ingestion: Validates JWTs, MIME types, configurable max file size, and SHA-256 checksums, routes by format, encrypts original files with workspace DEKs into SeaweedFS S3, and enqueues job_id in RabbitMQ.',
       'Workspaces & Delivery: Synchronously opens saved workspaces (loading DB state and decrypting S3 previews), handles review/token reversion, audit logs, and sanitised downloads.',
       'Publishes only job_id references to RabbitMQ—never raw document bytes or unencrypted PII.',
     ],

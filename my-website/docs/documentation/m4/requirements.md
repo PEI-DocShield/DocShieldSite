@@ -13,7 +13,7 @@ This document updates the **[Milestone 2 Requirements](/docs/documentation/m2/re
 ## Changelog from Milestone 2
 
 - **Dropped cloud FaaS mandates:** Removed M2 `NFR03` / `NFR04` (AWS Lambda / Azure Functions) and replaced them with self-hosted Docker Compose deployment (`NFR03`) and asynchronous RabbitMQ + Celery worker isolation (`NFR04`).
-- **Distinguished Guest Mode vs. Authenticated Mode** across `FR01–FR09` and `NFR07`: Guest Mode runs 100% client-side in browser RAM (PDF & TXT only) with a simplified review UI (manual review tools locked behind login) and no server-side vault; Authenticated Mode uses the backend async pipeline (≤ 25 MB uploads, PDF/DOCX/TXT + OCR), manual mode bypass, full editing toolbox, multi-file workspaces, and reversible pseudonymization.
+- **Distinguished Guest Mode vs. Authenticated Mode** across `FR01–FR09` and `NFR07`: Guest Mode runs 100% client-side in browser RAM (PDF & TXT only) with a simplified review UI (manual review tools locked behind login) and no server-side vault; Authenticated Mode uses the backend async pipeline (configurable max file size, PDF/DOCX/TXT + OCR), manual mode bypass, full editing toolbox, multi-file workspaces, and reversible pseudonymization.
 - **Updated security & workspace requirements:** Specified app-level AES-256-GCM envelope encryption via `MASTER_KEK` Docker Secrets (`NFR05`), single-host `internal-net` isolation (`NFR06`), optional local workspace password encryption (`FR13`), and worker retry/failure handling (`NFR08`).
 
 ---
@@ -24,7 +24,7 @@ DocShield separates **Guest Mode** (100% client-side, lightweight, in-memory) fr
 
 ### 1. Document Ingestion and Processing Modes
 
-- **FR01 (File Upload and Format Support)**: The system must allow users to load valid document formats through the web interface: **PDF and TXT** in Guest Mode (MS4 MVP; password-protected, damaged, and scanned PDFs are refused locally), and **PDF, DOCX, and TXT** (including scanned PDFs via OCR) in Authenticated Mode (MS4+). Authenticated backend uploads are capped at **25 MB** per file and validated synchronously by `backend-api` (MIME type and SHA-256 fingerprint).
+- **FR01 (File Upload and Format Support)**: The system must allow users to load valid document formats through the web interface: **PDF and TXT** in Guest Mode (MS4 MVP; password-protected, damaged, and scanned PDFs are refused locally), and **PDF, DOCX, and TXT** (including scanned PDFs via OCR) in Authenticated Mode (MS4+). Authenticated backend uploads are subject to a **configurable max file size** per file and validated synchronously by `backend-api` (MIME type and SHA-256 fingerprint).
 - **FR02 (Guest Mode — Client-Side In-Memory Processing)**: For unauthenticated guest users, lightweight PII detection and anonymization must execute **100% client-side in browser memory** (TypeScript engine) with zero server persistence. Documents are never transmitted to DocShield servers.
 - **FR03 (Authenticated Mode — Automated Backend Pipeline)**: For authenticated users, **Backend API** must handle upload ingestion (validation, format routing, AES-256-GCM encryption of the original file into SeaweedFS S3, and enqueueing `job_id` in RabbitMQ), while **Processing Worker** (Celery) handles format parsing, text/OCR and layout extraction, PII detection (Presidio/spaCy/regex), anonymization (replacement, suppression, hashing, tokenization), and encrypted persistence in PostgreSQL and SeaweedFS S3.
 - **FR04 (Manual Anonymization Bypass — Authenticated Mode)**: For authenticated users (MS4+), the system must allow bypassing automated detection and proceeding directly to manual redaction/review with the original document intact.
@@ -78,4 +78,4 @@ DocShield separates **Guest Mode** (100% client-side, lightweight, in-memory) fr
 ### 3. Reliability and Integrity
 
 - **NFR08 (Graceful Failure Handling)**: If a Celery worker or NLP/OCR pipeline fails, the task must be safely retried (`acks_late`) and, if it still fails, marked as failed without losing or corrupting workspace data, notifying the user with a clear error state.
-- **NFR09 (File and Workspace Integrity)**: Uploaded files (≤ 25 MB) and exported/imported local workspace files must include **SHA-256** checksums or validation metadata so that corrupted or tampered files are safely rejected.
+- **NFR09 (File and Workspace Integrity)**: Uploaded files (within the configurable max file size) and exported/imported local workspace files must include **SHA-256** checksums or validation metadata so that corrupted or tampered files are safely rejected.
