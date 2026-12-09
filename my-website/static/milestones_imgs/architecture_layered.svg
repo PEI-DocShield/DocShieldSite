@@ -52,8 +52,10 @@
   <!-- Web Application (left) -> Serverless Functions (left) -->
   <path d="M 75 324 L 54 324 L 54 498 L 75 498" class="conn"/>
 
-  <!-- NGINX (bottom-right, clear of subtitle) -> Backend API (top-left, clear of Business Logic title) -->
+  <!-- NGINX (bottom-right, clear of subtitle) -> Backend API (top-left, clear of Business Logic title) (/api) -->
   <path d="M 426 142 L 426 205 L 358 205 L 358 272" class="conn"/>
+  <rect x="373" y="196" width="38" height="18" rx="4" fill="#FFFFFF"/>
+  <text x="392" y="209" text-anchor="middle" class="edge-tag">/api</text>
 
   <!-- NGINX -> Keycloak (/auth) -->
   <path d="M 442 106 L 708 106" class="conn"/>
@@ -62,11 +64,6 @@
 
   <!-- Keycloak (bottom-left corner, clear of subtitle) -> Backend API (top-right, clear of Business Logic title) -->
   <path d="M 712 136 L 712 205 L 548 205 L 548 272" class="conn"/>
-
-  <!-- Web Application -> Backend API (/api) -->
-  <path d="M 206 312 L 335 312" class="conn"/>
-  <rect x="253" y="301" width="38" height="18" rx="4" fill="#FFFFFF"/>
-  <text x="272" y="314" text-anchor="middle" class="edge-tag">/api</text>
 
   <!-- Backend API -> Message Broker (left inner corridor inside Business Logic) -->
   <path d="M 335 330 L 306 330 L 306 474 L 317 474" class="conn"/>
