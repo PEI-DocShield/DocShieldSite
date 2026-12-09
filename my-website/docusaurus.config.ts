@@ -18,8 +18,8 @@ const config: Config = {
   organizationName: 'PEI-DocShield',
   projectName: 'DocShieldSite',
 
-  onBrokenLinks: 'ignore',
-  onBrokenAnchors: 'ignore',
+  onBrokenLinks: 'warn',
+  onBrokenAnchors: 'warn',
 
   i18n: {
     defaultLocale: 'en',

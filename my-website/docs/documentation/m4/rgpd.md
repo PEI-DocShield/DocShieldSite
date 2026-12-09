@@ -4,9 +4,21 @@ title: "RGPD - Data Protection & Privacy Policy"
 displayed_sidebar: null
 ---
 
+:::info[Milestone 4 — Current Version]
+This document updates the **[Milestone 3 Data Protection & Privacy Policy](/docs/documentation/m3/data-protection)** for the Transition phase.
+:::
+
+## Changelog from Milestone 3
+
+- **Refocused scope on the live in-browser MS4 application:** Documented client-side processing via **PDFium**, rules with check-digit validation, dictionaries, and the self-served **`bardsai/eu-pii-anonimization-multilang`** ONNX NER model running in isolated browser Web Workers.
+- **Documented local workspace & PDF redaction security:** Detailed **`.dsw`** compression + **AES-256-GCM** encryption with **PBKDF2-SHA-256 (600,000 iterations)**, optional unprotected `.dsw.json`, **HMAC-SHA-256** session hashing, and pixel-redrawn PDF redaction (stripping metadata, links, attachments, and hidden layers).
+- **Added GDPR legal basis & third-party disclosures:** Explicitly mapped GDPR Article 6 legal bases, Google Fonts IP disclosure, and updated diagrams (`rgpd_data_purpose.png`, `rgpd_security_measures.png`).
+
+---
+
 This document describes which personal data DocShield handles, why, where it is kept and for how long, how sensitive information in documents is anonymised, how users keep control of their data, and which security measures protect it, in line with the General Data Protection Regulation (GDPR / RGPD, Regulation (EU) 2016/679).
 
-> **Scope:** this policy covers the current version of DocShield, in which documents are processed entirely in your browser. The planned server-side features described in the architecture documentation (such as storing documents in workspaces) are not yet available, and this policy will be updated before they are introduced.
+> **Scope:** this policy covers the current version of DocShield, in which documents are processed entirely in your browser. The planned server-side features described in the **[Architecture](/docs/documentation/m4/architecture)** and **[Deployment Diagram](/docs/documentation/m4/deployment-diagram)** documentation (such as storing documents in encrypted workspaces) are not yet available, and this policy will be updated before they are introduced.
 
 ---
 

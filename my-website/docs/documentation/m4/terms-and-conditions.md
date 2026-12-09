@@ -4,6 +4,18 @@ title: "Terms and Conditions"
 displayed_sidebar: null
 ---
 
+:::info[Milestone 4 — Current Version]
+This document updates the **[Milestone 3 Terms and Conditions](/docs/documentation/m3/terms-and-conditions)** for the Transition phase.
+:::
+
+## Changelog from Milestone 3
+
+- **Added Section 3 (Data Processing and Storage for Guest Users):** Explicitly documents that Guest Mode runs entirely on the user's device in the web browser with zero server storage/recovery, that closing or reloading discards unsaved work, and that exported workspace files contain original documents (unencrypted unless password-protected, with no password recovery).
+- **Clarified Section 2 (Conditions of Service Use):** Stated explicitly that users are solely responsible for uploaded content (illegal content, malware, IP/third-party rights).
+- **Renumbered subsequent sections** from Clauses 3–6 to Clauses 4–7 and specified **1 month of advance notice** for substantial changes in Clause 7.
+
+---
+
 These Terms and Conditions govern the use of the DocShield document anonymization service.
 
 ---

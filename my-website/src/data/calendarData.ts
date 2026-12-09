@@ -95,7 +95,7 @@ export const calendarData: MilestoneItem[] = [
   {
     id: 'milestone-4+',
     name: 'MS4+',
-    link: '#milestone-4+',
+    link: '/docs/milestones/milestone4plus',
     phases: [
       {
         date: '16 december+',

@@ -4,6 +4,10 @@ title: "Functional & Non-Functional Requirements"
 displayed_sidebar: null
 ---
 
+:::note[Milestone 2 Snapshot]
+This document is preserved as the **Milestone 2** historical snapshot. For the updated requirements and changelog, see **[Requirements (Milestone 4)](/docs/documentation/m4/requirements)**.
+:::
+
 ## Functional Requirements
 
 ### 1. Document Ingestion and Processing Modes

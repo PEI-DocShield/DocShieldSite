@@ -4,6 +4,10 @@ title: "Use Cases"
 displayed_sidebar: null
 ---
 
+:::note[Milestone 2 Snapshot]
+This document is preserved as the **Milestone 2** historical snapshot. For the updated personas, use cases, and changelog, see **[Use Cases (Milestone 4)](/docs/documentation/m4/use-cases)**.
+:::
+
 ## Use Case Diagram
 
 <div style={{ textAlign: 'center', margin: '2rem 0' }}>

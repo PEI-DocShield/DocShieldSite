@@ -4,6 +4,10 @@ title: "Deployment Diagram"
 displayed_sidebar: null
 ---
 
+:::note[Milestone 2 Snapshot]
+This document is preserved as the **Milestone 2** historical snapshot. For the updated topology and changelog, see **[Deployment Diagram (Milestone 4)](/docs/documentation/m4/deployment-diagram)**.
+:::
+
 <div style={{ textAlign: 'center', margin: '2rem 0' }}>
   <img src={require('@site/static/milestones_imgs/deployment.png').default} alt="Deployment Diagram" style={{ maxWidth: '100%', borderRadius: '10px', boxShadow: '0 4px 20px rgba(0,0,0,0.1)' }} />
 </div>

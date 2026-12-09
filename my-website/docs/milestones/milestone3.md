@@ -76,7 +76,7 @@ The third milestone (13 October - 3 November) focused on the legal, privacy and 
 
 <img src={require('@site/static/milestones_imgs/m3/security_measures.png').default} alt="Security measures to protect data" />
 
-> See the full data protection and privacy documentation in **[HERE](/docs/documentation/rgpd)**
+> See the full data protection and privacy documentation in **[HERE](/docs/documentation/m3/data-protection)**
 
 ## Licenses
 
@@ -100,7 +100,7 @@ Instead of being subject to one sector's rules, the system acts as a tool to hel
 
 **AI Act:** Minimal Risk (Support Application).
 
-> See the full licensing and regulation documentation in **[HERE](/docs/documentation/licensing-regulation)**
+> See the full licensing and regulation documentation in **[HERE](/docs/documentation/m3/licensing-regulation)**
 
 ## Terms and Conditions
 
@@ -139,7 +139,7 @@ These Terms and Conditions shall be governed by and construed in accordance with
 
 The development team reserves the right to update or modify these terms at any time.
 
-> See the full terms and conditions in **[HERE](/docs/documentation/terms-and-conditions)**
+> See the full terms and conditions in **[HERE](/docs/documentation/m3/terms-and-conditions)**
 
 ## Usability and Digital Accessibility
 
@@ -177,7 +177,7 @@ Reference: [thewcag.com](https://www.thewcag.com/)
 
 <img src={require('@site/static/milestones_imgs/m3/matrix_download.png').default} alt="Accessibility matrix - download step" />
 
-> See the full accessibility documentation in **[HERE](/docs/documentation/accessibility)**
+> See the full accessibility documentation in **[HERE](/docs/documentation/m3/accessibility)**
 
 ## Next Steps
 

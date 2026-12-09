@@ -1,0 +1,435 @@
+.wrapper {
+  margin: 1.5rem 0 2rem;
+  padding: 1.15rem;
+  border-radius: 14px;
+  border: 1px solid var(--surface-border);
+  background-color: var(--surface-color);
+}
+
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  padding: 1.5rem;
+  background-color: rgba(5, 8, 16, 0.82);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  overflow-y: auto;
+}
+
+.wrapperExpanded {
+  width: min(1320px, 100%);
+  margin: auto 0;
+  background-color: var(--bg-color);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+}
+
+.expandedPlaceholder {
+  height: 460px;
+  margin: 1.5rem 0 2rem;
+}
+
+.headerBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.headerControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.expandBtn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--surface-border);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.expandBtn:hover {
+  border-color: var(--primary-color);
+  color: var(--text-primary);
+}
+
+.hint {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.filterGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.filterBtn {
+  appearance: none;
+  border: 1px solid var(--surface-border);
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-family);
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filterBtn:hover {
+  border-color: var(--primary-color);
+  color: var(--text-primary);
+}
+
+.filterBtnActive {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  color: #ffffff;
+}
+
+.filterBtnActive:hover {
+  color: #ffffff;
+}
+
+.canvasScroll {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 10px;
+}
+
+.svg {
+  width: 100%;
+  min-width: 620px;
+  height: auto;
+  display: block;
+  font-family: var(--font-family);
+}
+
+/* VM & Network Zones */
+.vmFrame {
+  fill: rgba(127, 127, 127, 0.03);
+  stroke: var(--surface-border);
+  stroke-width: 1.75;
+}
+
+.vmTitle {
+  fill: var(--text-primary);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.zoneBox {
+  fill: rgba(37, 130, 142, 0.04);
+  stroke: rgba(37, 130, 142, 0.35);
+  stroke-width: 1.25;
+  stroke-dasharray: 5 4;
+}
+
+.zoneBoxBoundary {
+  fill: rgba(148, 163, 184, 0.04);
+  stroke: rgba(148, 163, 184, 0.35);
+  stroke-width: 1.25;
+  stroke-dasharray: 5 4;
+}
+
+.zoneBoxInternal {
+  fill: rgba(15, 23, 42, 0.05);
+  stroke: var(--surface-border);
+  stroke-width: 1.25;
+  stroke-dasharray: 5 4;
+}
+
+.zoneLabel {
+  fill: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  font-family: var(--ifm-font-family-monospace);
+}
+
+/* Container Nodes */
+.nodeGroup {
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+  outline: none;
+}
+
+.nodeDimmed {
+  opacity: 0.28;
+}
+
+.containerBox {
+  fill: var(--bg-color);
+  stroke: var(--surface-border);
+  stroke-width: 1.6;
+  transition: stroke 0.2s ease, filter 0.2s ease;
+}
+
+.containerHeader {
+  fill: rgba(37, 130, 142, 0.14);
+}
+
+.containerTitle {
+  fill: var(--text-primary);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.innerBox {
+  fill: var(--surface-color);
+  stroke: var(--surface-border);
+  stroke-width: 1.2;
+}
+
+.cylinderTop {
+  fill: var(--bg-color);
+  stroke: var(--surface-border);
+  stroke-width: 1.2;
+}
+
+.innerTitle {
+  fill: var(--text-primary);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.innerSub {
+  fill: var(--text-secondary);
+  font-size: 10.5px;
+}
+
+.innerSubAccent {
+  fill: var(--primary-color);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.nodeGroup:hover .containerBox,
+.nodeGroup:focus-visible .containerBox,
+.nodeHovered .containerBox {
+  stroke: var(--primary-color);
+  stroke-width: 2;
+}
+
+.nodeSelected .containerBox {
+  stroke: var(--primary-color);
+  stroke-width: 2.5;
+  filter: drop-shadow(0 0 8px rgba(37, 130, 142, 0.35));
+}
+
+.nodeConnected .containerBox {
+  stroke: rgba(37, 130, 142, 0.7);
+  stroke-width: 2;
+}
+
+/* Edges & Arrows */
+.edgeGroup {
+  transition: opacity 0.2s ease;
+}
+
+.edgeDimmed {
+  opacity: 0.32;
+}
+
+.edgePath {
+  fill: none;
+  stroke: var(--text-secondary);
+  stroke-width: 1.75;
+  stroke-linejoin: round;
+  transition: stroke 0.2s ease, stroke-width 0.2s ease;
+}
+
+.edgeDashed {
+  stroke-dasharray: 5 4;
+}
+
+.edgeActive .edgePath {
+  stroke: var(--primary-color);
+  stroke-width: 2.5;
+}
+
+.internalEdge {
+  stroke: var(--text-secondary);
+  stroke-width: 1.5;
+}
+
+.arrowMarker {
+  fill: var(--text-secondary);
+}
+
+.arrowMarkerActive {
+  fill: var(--primary-color);
+}
+
+.edgeLabel {
+  fill: var(--primary-color);
+  font-size: 11px;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: var(--bg-color);
+  stroke-width: 4.5px;
+  stroke-linejoin: round;
+}
+
+/* Detail Panel */
+.detailPanel {
+  margin-top: 1rem;
+  padding: 1.1rem 1.2rem;
+  border-radius: 12px;
+  border: 1px solid var(--primary-color);
+  background-color: var(--bg-color);
+}
+
+.detailHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.7rem;
+}
+
+.detailTitleGroup {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.detailTitleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.2rem;
+}
+
+.iconBox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background-color: rgba(37, 130, 142, 0.14);
+  color: var(--primary-color);
+  flex-shrink: 0;
+}
+
+.badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background-color: rgba(37, 130, 142, 0.14);
+  color: var(--primary-color);
+}
+
+.detailTitle {
+  margin: 0 !important;
+  font-size: 1.02rem;
+  color: var(--text-primary);
+}
+
+.detailMeta {
+  margin: 0 !important;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.closeBtn {
+  appearance: none;
+  border: 1px solid var(--surface-border);
+  background: transparent;
+  color: var(--text-secondary);
+  border-radius: 8px;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.closeBtn:hover {
+  color: var(--text-primary);
+  border-color: var(--primary-color);
+}
+
+.detailSummary {
+  margin: 0 0 0.65rem !important;
+  font-size: 0.88rem;
+  color: var(--text-primary);
+}
+
+.detailList {
+  margin: 0 0 0.9rem !important;
+  padding-left: 1.2rem;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.detailList li {
+  margin-bottom: 0.25rem;
+}
+
+.connectionsRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--surface-border);
+}
+
+.connectionsLabel {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.connectionChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.connectionChip {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--surface-border);
+  background-color: var(--surface-color);
+  color: var(--text-primary);
+  font-family: var(--font-family);
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.connectionChip:hover {
+  border-color: var(--primary-color);
+  background-color: rgba(37, 130, 142, 0.12);
+}
+
+.connectionChipMeta {
+  color: var(--text-secondary);
+}

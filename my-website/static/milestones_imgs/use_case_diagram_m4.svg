@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 860" width="800" height="860">
+  <defs>
+    <style>
+      .sys-title    { font-family: 'Inter', 'Sora', system-ui, -apple-system, sans-serif; font-size: 16px; font-weight: 700; fill: #0F172A; }
+      .band-pill    { font-family: 'Inter', 'Sora', system-ui, -apple-system, sans-serif; font-size: 10.5px; font-weight: 700; fill: #FFFFFF; letter-spacing: 0.4px; }
+      .actor-name   { font-family: 'Inter', 'Sora', system-ui, -apple-system, sans-serif; font-size: 13px; font-weight: 700; fill: #0F172A; }
+      .uc-title     { font-family: 'Inter', 'Sora', system-ui, -apple-system, sans-serif; font-size: 12px; font-weight: 700; fill: #0F172A; }
+      .uc-sub       { font-family: 'Inter', 'Sora', system-ui, -apple-system, sans-serif; font-size: 9.8px; font-weight: 500; fill: #475569; }
+      .stereo       { font-family: 'Inter', 'Sora', system-ui, -apple-system, sans-serif; font-size: 9.8px; font-weight: 600; fill: #334155; }
+      .assoc-guest  { fill: none; stroke: #0D9488; stroke-width: 1.65; }
+      .assoc-auth   { fill: none; stroke: #4F46E5; stroke-width: 1.65; }
+      .rel-dash     { fill: none; stroke: #475569; stroke-width: 1.45; stroke-dasharray: 5 4; }
+    </style>
+
+    <!-- Open-V arrowhead for UML include / extend -->
+    <marker id="uml-open" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#475569" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- White background card -->
+  <rect x="0" y="0" width="800" height="860" rx="16" fill="#FFFFFF"/>
+
+  <!-- ================= ACTORS (LEFT COLUMN) ================= -->
+
+  <!-- Generalization Arrow (Authenticated User inherits Guest User) -->
+  <line x1="104" y1="556" x2="104" y2="312" stroke="#334155" stroke-width="1.8"/>
+  <polygon points="104,297 96,312 112,312" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+
+  <!-- Actor 1: Guest User -->
+  <g stroke="#0F766E" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="104" cy="192" r="13" fill="#CCFBF1"/>
+    <line x1="104" y1="205" x2="104" y2="239"/>
+    <line x1="84" y1="218" x2="124" y2="218"/>
+    <line x1="104" y1="239" x2="88" y2="263"/>
+    <line x1="104" y1="239" x2="120" y2="263"/>
+  </g>
+  <text x="104" y="284" text-anchor="middle" class="actor-name">Guest User</text>
+
+  <!-- Actor 2: Authenticated User -->
+  <g stroke="#4338CA" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="104" cy="582" r="13" fill="#E0E7FF"/>
+    <line x1="104" y1="595" x2="104" y2="629"/>
+    <line x1="84" y1="608" x2="124" y2="608"/>
+    <line x1="104" y1="629" x2="88" y2="653"/>
+    <line x1="104" y1="629" x2="120" y2="653"/>
+  </g>
+  <text x="104" y="674" text-anchor="middle" class="actor-name">Authenticated User</text>
+
+  <!-- ================= DOCSHIELD SYSTEM BOUNDARY ================= -->
+  <rect x="218" y="20" width="560" height="820" rx="14" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.6"/>
+  <path d="M 232 20 H 764 A 14 14 0 0 1 778 34 V 56 H 218 V 34 A 14 14 0 0 1 232 20 Z" fill="#F1F5F9"/>
+  <line x1="218" y1="56" x2="778" y2="56" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="498" y="43" text-anchor="middle" class="sys-title">DocShield</text>
+
+  <!-- ================= BAND 1: GUEST & AUTHENTICATED (MS4 MVP) ================= -->
+  <rect x="238" y="70" width="520" height="326" rx="12" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.35" stroke-dasharray="6 4"/>
+  <rect x="254" y="80" width="248" height="22" rx="6" fill="#0D9488"/>
+  <text x="378" y="94.5" text-anchor="middle" class="band-pill">GUEST &amp; AUTHENTICATED (MS4 MVP)</text>
+
+  <!-- Guest User Association Lines -->
+  <line x1="132" y1="222" x2="270" y2="138" class="assoc-guest"/>
+  <line x1="132" y1="222" x2="270" y2="216" class="assoc-guest"/>
+  <line x1="132" y1="222" x2="270" y2="294" class="assoc-guest"/>
+  <line x1="132" y1="222" x2="270" y2="362" class="assoc-guest"/>
+
+  <!-- UC01 -->
+  <ellipse cx="452" cy="138" rx="182" ry="25" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.6"/>
+  <text x="452" y="135" text-anchor="middle" class="uc-title">UC01: Automatic Anonymization</text>
+  <text x="452" y="149" text-anchor="middle" class="uc-sub">Guest: PDF, TXT · Auth: +DOCX, OCR</text>
+
+  <!-- UC01 include UC03 -->
+  <line x1="452" y1="163" x2="452" y2="189" class="rel-dash" marker-end="url(#uml-open)"/>
+  <text x="460" y="180" class="stereo">«include»</text>
+
+  <!-- UC03 -->
+  <ellipse cx="452" cy="216" rx="182" ry="25" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.6"/>
+  <text x="452" y="213" text-anchor="middle" class="uc-title">UC03: Review Anonymized Document</text>
+  <text x="452" y="227" text-anchor="middle" class="uc-sub">Guest: view, select text, images · Auth: full tools</text>
+
+  <!-- UC03 include UC09 -->
+  <line x1="452" y1="241" x2="452" y2="267" class="rel-dash" marker-end="url(#uml-open)"/>
+  <text x="460" y="258" class="stereo">«include»</text>
+
+  <!-- UC09 -->
+  <ellipse cx="452" cy="294" rx="182" ry="25" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.6"/>
+  <text x="452" y="291" text-anchor="middle" class="uc-title">UC09: Download Anonymized Document</text>
+  <text x="452" y="305" text-anchor="middle" class="uc-sub">Guest: PDF, TXT · Auth: +DOCX</text>
+
+  <!-- UC07 -->
+  <ellipse cx="452" cy="362" rx="182" ry="25" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.6"/>
+  <text x="452" y="359" text-anchor="middle" class="uc-title">UC07: Export &amp; Import Workspace</text>
+  <text x="452" y="373" text-anchor="middle" class="uc-sub">Portable local .dsw (optional password)</text>
+
+  <!-- ================= BAND 2: AUTHENTICATED USER ONLY (MS4+) ================= -->
+  <rect x="238" y="412" width="520" height="410" rx="12" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.35" stroke-dasharray="6 4"/>
+  <rect x="254" y="422" width="234" height="22" rx="6" fill="#4F46E5"/>
+  <text x="371" y="436.5" text-anchor="middle" class="band-pill">AUTHENTICATED USER ONLY (MS4+)</text>
+
+  <!-- Authenticated User Association Lines -->
+  <line x1="132" y1="612" x2="270" y2="478" class="assoc-auth"/>
+  <line x1="132" y1="612" x2="270" y2="540" class="assoc-auth"/>
+  <line x1="132" y1="612" x2="270" y2="602" class="assoc-auth"/>
+  <line x1="132" y1="612" x2="270" y2="664" class="assoc-auth"/>
+  <line x1="132" y1="612" x2="270" y2="726" class="assoc-auth"/>
+  <line x1="132" y1="612" x2="270" y2="788" class="assoc-auth"/>
+
+  <!-- UC02 -->
+  <ellipse cx="452" cy="478" rx="182" ry="23" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.6"/>
+  <text x="452" y="475" text-anchor="middle" class="uc-title">UC02: Manual Anonymization</text>
+  <text x="452" y="489" text-anchor="middle" class="uc-sub">Bypass auto-detection · PDF, DOCX, TXT</text>
+
+  <!-- UC04 -->
+  <ellipse cx="452" cy="540" rx="182" ry="23" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.6"/>
+  <text x="452" y="537" text-anchor="middle" class="uc-title">UC04: Automatic Review (Alerts)</text>
+  <text x="452" y="551" text-anchor="middle" class="uc-sub">Confirm/reject low-confidence detections</text>
+
+  <!-- UC05 -->
+  <ellipse cx="452" cy="602" rx="182" ry="23" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.6"/>
+  <text x="452" y="599" text-anchor="middle" class="uc-title">UC05: Selective Data Reversibility</text>
+  <text x="452" y="613" text-anchor="middle" class="uc-sub">Revert specific tokens via encrypted vault</text>
+
+  <!-- UC06 -->
+  <ellipse cx="452" cy="664" rx="182" ry="23" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.6"/>
+  <text x="452" y="661" text-anchor="middle" class="uc-title">UC06: Workspace Management</text>
+  <text x="452" y="675" text-anchor="middle" class="uc-sub">Multi-file encrypted workspaces</text>
+
+  <!-- UC08 -->
+  <ellipse cx="452" cy="726" rx="182" ry="23" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.6"/>
+  <text x="452" y="723" text-anchor="middle" class="uc-title">UC08: View Workspace Audit Log</text>
+  <text x="452" y="737" text-anchor="middle" class="uc-sub">Chronological compliance &amp; alteration trail</text>
+
+  <!-- UC10 -->
+  <ellipse cx="452" cy="788" rx="182" ry="23" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.6"/>
+  <text x="452" y="785" text-anchor="middle" class="uc-title">UC10: Delete Data / Account (GDPR)</text>
+  <text x="452" y="799" text-anchor="middle" class="uc-sub">Right to Be Forgotten · DEK crypto-shredding</text>
+
+  <!-- ================= CROSS-BAND UML RELATIONSHIPS ================= -->
+
+  <!-- UC02 include UC03 -->
+  <path d="M 634 478 L 668 478 L 668 207 L 636 207" class="rel-dash" marker-end="url(#uml-open)"/>
+  <rect x="640" y="395" width="56" height="18" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="668" y="407" text-anchor="middle" class="stereo">«include»</text>
+
+  <!-- UC04 & UC05 extend UC03 -->
+  <path d="M 634 540 L 714 540" class="rel-dash"/>
+  <path d="M 634 602 L 714 602 L 714 225 L 636 225" class="rel-dash" marker-end="url(#uml-open)"/>
+  <rect x="687" y="460" width="54" height="18" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="714" y="472" text-anchor="middle" class="stereo">«extend»</text>
+</svg>

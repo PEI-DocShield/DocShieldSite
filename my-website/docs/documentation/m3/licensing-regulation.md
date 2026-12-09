@@ -4,6 +4,10 @@ title: "Licensing & Regulation"
 displayed_sidebar: null
 ---
 
+:::note[Milestone 3 Snapshot]
+This document is preserved as the **Milestone 3** historical snapshot. For the updated licensing analysis and changelog, see **[Licensing & Regulation (Milestone 4)](/docs/documentation/m4/licensing-regulation)**.
+:::
+
 This document covers the licensing analysis of the technologies used by DocShield, the license chosen for the project itself, and the regulatory framework that applies to it.
 
 ---
