@@ -4,6 +4,8 @@ title: "Use Cases"
 displayed_sidebar: null
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 :::info[Milestone 4 — Current Version]
 This document updates the **[Milestone 2 Use Cases](/docs/documentation/m2/use-cases)** for the Transition phase.
 :::
@@ -14,14 +16,14 @@ This document updates the **[Milestone 2 Use Cases](/docs/documentation/m2/use-c
 
 - **Updated Personas:** Renamed *The Occasional User - Francisco* to **The Guest User - Francisco** (reflecting 100% client-side Guest Mode) and replaced *The Company's DPO Team Member - Beatriz* with **The Hospital Manager - Beatriz** (handling high volumes of sensitive patient files).
 - **Aligned `UC01`–`UC08` with the layered architecture:** Split `UC01` into client-side Guest Mode (PDF/TXT) vs. async Authenticated Mode (configurable max file size, SeaweedFS S3, RabbitMQ, Celery OCR/Presidio/spaCy); restricted manual mode (`UC02`), low-confidence alert triage (`UC04`), and reversibility (`UC05`) to Authenticated Users; clarified guest vs. authenticated review tools in `UC03`; updated `UC07` to remove stale server `tmpfs` and document optional password encryption; added exception flows.
-- **Added `UC09` and `UC10`:** Documented **Export Sanitised Document** (`UC09`) and **Delete Document, Workspace, or Account — GDPR Right to Be Forgotten** (`UC10`).
+- **Added `UC09` and `UC10` & updated Use Case Diagram:** Documented **Download Anonymized Document** (`UC09`) and **Delete Document, Workspace, or Account — GDPR Right to Be Forgotten** (`UC10`), and replaced the M2 diagram with an updated M4 Use Case Diagram separating Guest Mode permissions from Authenticated Mode capabilities.
 
 ---
 
 ## Use Case Diagram
 
 <div style={{ textAlign: 'center', margin: '2rem 0' }}>
-  <img src={require('@site/static/milestones_imgs/DocShield-Use_Case_Diagram.png').default} alt="Use Case Diagram" style={{ maxWidth: '100%', borderRadius: '10px', boxShadow: '0 4px 20px rgba(0,0,0,0.1)' }} />
+  <img src={useBaseUrl('/milestones_imgs/use_case_diagram_m4.svg')} alt="DocShield Milestone 4 Use Case Diagram" style={{ maxWidth: '100%', borderRadius: '12px', boxShadow: '0 4px 20px rgba(0,0,0,0.12)' }} />
 </div>
 
 ---
@@ -161,7 +163,7 @@ Beatriz is a hospital manager who handles large volumes of sensitive patient fil
   3. From the workspace dashboard, the user opens the Audit Log view to inspect the chronological history of actions.
 - **Post-conditions**: The user can review the complete chronological audit trail for the selected workspace.
 
-### UC09: Export Sanitised Document
+### UC09: Download Anonymized Document
 
 **As a** user, **I want to** download the final reviewed and anonymized document, **so that I** can safely distribute it externally or analyze it with third-party tools such as LLMs.
 
