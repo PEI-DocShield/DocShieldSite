@@ -13,7 +13,7 @@ This document updates the **[Milestone 2 Use Cases](/docs/documentation/m2/use-c
 ## Changelog from Milestone 2
 
 - **Updated Personas:** Renamed *The Occasional User - Francisco* to **The Guest User - Francisco** (reflecting 100% client-side Guest Mode) and replaced *The Company's DPO Team Member - Beatriz* with **The Hospital Manager - Beatriz** (handling high volumes of sensitive patient files).
-- **Aligned `UC01`–`UC08` with the layered architecture:** Split `UC01` into client-side Guest Mode vs. async Authenticated Mode (≤ 25 MB, SeaweedFS S3, RabbitMQ, Celery OCR/Presidio/spaCy); fixed `UC02` so manual mode bypasses automated NLP (`FR04`); distinguished guest vs. authenticated editing in `UC03`; restricted `UC05` (reversibility) to Authenticated Users; updated `UC07` to remove stale server `tmpfs` and document optional password encryption; added exception flows.
+- **Aligned `UC01`–`UC08` with the layered architecture:** Split `UC01` into client-side Guest Mode (PDF/TXT) vs. async Authenticated Mode (≤ 25 MB, SeaweedFS S3, RabbitMQ, Celery OCR/Presidio/spaCy); restricted manual mode (`UC02`), low-confidence alert triage (`UC04`), and reversibility (`UC05`) to Authenticated Users; clarified guest vs. authenticated review tools in `UC03`; updated `UC07` to remove stale server `tmpfs` and document optional password encryption; added exception flows.
 - **Added `UC09` and `UC10`:** Documented **Export Sanitised Document** (`UC09`) and **Delete Document, Workspace, or Account — GDPR Right to Be Forgotten** (`UC10`).
 
 ---
@@ -62,49 +62,48 @@ Beatriz is a hospital manager who handles large volumes of sensitive patient fil
   4. The worker applies *Anonymization* (`Replacement`, `Suppression`, `Hashing`, or `Tokenization`) and *Save* (encrypting and storing the sanitised output in SeaweedFS S3, and persisting metadata, detected entities, and encrypted token vault entries in **PostgreSQL 17**).
   5. The web interface presents the processed document ready for interactive review.
 - **Alternative / Exception Flows**:
+  - *Password-protected, damaged, or scanned PDF (Guest Mode):* The browser engine refuses the file locally with a clear message (scanned PDFs require server-side OCR in Authenticated Mode / MS4+).
   - *File exceeds 25 MB or unsupported MIME type (Authenticated):* NGINX / `backend-api` rejects the upload with a clear validation error without persisting data.
-  - *Worker processing error (Authenticated):* Celery retries or routes the task to the RabbitMQ Dead-Letter Queue (DLQ) without corrupting workspace state and notifies the user.
+  - *Worker processing error (Authenticated):* Celery retries the task (`acks_late`), and if it still fails, marks the job as failed without corrupting workspace state and notifies the user.
 - **Post-conditions**: The document is presented to the user ready to be reviewed and exported.
 
 ### UC02: Manual document anonymization
 
-**As a** user, **I want to** load a document without running automated detection, **so that I** can manually choose exactly what is anonymized.
+**As an** authenticated user, **I want to** load a document without running automated detection, **so that I** can manually choose exactly what is anonymized.
 
-- **Actor**: Guest User or Authenticated User
-- **Pre-conditions**: The user has a valid document (PDF, DOCX, TXT).
+- **Actor**: Authenticated User *(Manual mode requires an account and is targeted for MS4+; guests use automatic anonymization in `UC01` and can select additional text to protect during review)*
+- **Pre-conditions**: The user is authenticated via Keycloak and has a valid document (PDF, DOCX, or TXT ≤ 25 MB).
 - **Main Flow**:
-  1. The user selects a document and chooses the **"Manual Anonymization"** option.
-  2. The system **bypasses the automated NLP/regex detection step entirely** (aligned with `FR04`):
-     - *Guest Mode:* The document is loaded directly in browser RAM.
-     - *Authenticated Mode:* `backend-api` validates, encrypts, and stores the document inside the user's workspace without dispatching an NLP detection job.
+  1. The authenticated user selects a document and chooses the **"Manual Anonymization"** option.
+  2. The system **bypasses the automated NLP/regex detection step entirely** (aligned with `FR04`): `backend-api` validates, encrypts, and stores the document inside the user's workspace without dispatching an NLP detection job.
   3. The system routes the user straight to the review interface with the original document intact.
   4. The user manually selects specific words, phrases, or regions to redact/mask.
 - **Post-conditions**: Only the user-selected spans are anonymized, ready for further review or export.
 
 ### UC03: Manual Post-Anonymization Review and Editing
 
-**As a** user, **I want to** review and adjust the anonymized document, **so that I** can manually correct any detection errors or refine the masked text before sharing.
+**As a** user, **I want to** review and adjust the anonymized document, **so that I** can verify or refine the masked text before sharing.
 
 - **Actor**: Guest User or Authenticated User
-- **Pre-conditions**: The document has already gone through anonymization (`UC01` / `UC02`).
+- **Pre-conditions**: The document has already gone through anonymization (`UC01`, or `UC02` in Authenticated Mode).
 - **Main Flow**:
   1. The user navigates through the anonymized document in the web preview interface.
   2. Depending on the session mode:
-     - *Guest Mode:* In the simplified review view (without the full editing toolbox), the guest inspects detections and adds additional manual redactions.
-     - *Authenticated Mode:* Using the full review and editing toolbox, the user edits text directly, changes the masking state of specific spans, or triggers selective token reversion (`UC05`).
+     - *Guest Mode:* In the simplified side-by-side review view, the guest inspects detected entities, selects additional text to protect, and chooses which images to show. Manual review tools (confirming or rejecting entities, drawing blackout areas, and direct text editing) require an account and stay locked.
+     - *Authenticated Mode:* Using the full review and editing toolbox, the user confirms or rejects entities, draws blackout areas, edits text directly, changes the masking state of specific spans, or triggers selective token reversion (`UC05`).
   3. The user interface updates the visual representation of the document in real time (< 100 ms).
 - **Post-conditions**: The document reflects the manual review adjustments made by the user (and records an audit log entry in Authenticated Mode).
 
 ### UC04: Automatic Post-Anonymization Review and Editing
 
-**As a** user, **I want** the system to highlight anonymized entities with a low confidence score, **so that I** can focus my verification on uncertain detections and save time.
+**As an** authenticated user, **I want** the system to highlight anonymized entities with a low confidence score, **so that I** can focus my verification on uncertain detections and save time.
 
-- **Actor**: Authenticated User *(or Guest User where confidence scores are available)*
+- **Actor**: Authenticated User *(Confirming or rejecting flagged detections requires an account; guests cannot confirm or reject entities)*
 - **Pre-conditions**: The document has been processed by automated detection (`UC01`).
 - **Main Flow**:
   1. The system evaluates the confidence scores produced during entity detection (Presidio orchestration).
   2. Entities below the confidence threshold are flagged and surfaced to the user in the review interface.
-  3. The user chooses to accept/ignore each alert or inspect and modify that entity via manual review (`UC03`).
+  3. The user chooses to confirm or reject each alert, or inspect and modify that entity via manual review (`UC03`).
 - **Post-conditions**: Uncertain detections have been verified or corrected by the user before export.
 
 ### UC05: Selective Data Reversibility
@@ -169,7 +168,7 @@ Beatriz is a hospital manager who handles large volumes of sensitive patient fil
 - **Actor**: Guest User or Authenticated User
 - **Pre-conditions**: The user has completed anonymization (`UC01` / `UC02`) and reviewed the output (`UC03` / `UC04`).
 - **Main Flow**:
-  1. The user clicks **"Export / Download"** and selects the output format (PDF, DOCX, or TXT).
+  1. The user clicks **"Export / Download"** and selects the output format (**PDF or TXT** in Guest Mode / MS4 MVP; **PDF, DOCX, or TXT** in Authenticated Mode / MS4+).
   2. *Guest Mode:* The browser renders and downloads the sanitised file directly from memory.
   3. *Authenticated Mode:* `backend-api` streams the decrypted sanitised output from SeaweedFS S3 (recording the export in `Audit_Log`) over HTTPS to the user's browser.
 - **Post-conditions**: The user holds a sanitised output document free of the redacted sensitive data.

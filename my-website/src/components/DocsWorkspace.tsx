@@ -37,7 +37,7 @@ export const TRANSITION_FOLDERS: FolderItem[] = [
     badge: 'Interactive Topology',
     color: '#25828e',
     accentBg: 'rgba(37, 130, 142, 0.12)',
-    description: 'Interactive IEETA VM Docker Compose topology, network isolation, and envelope crypto.',
+    description: 'Interactive VM Docker Compose topology, network isolation, and envelope crypto.',
     itemCount: 3,
     filesPreview: ['Interactive SVG', 'Docker Networks', 'Changelog (M2)'],
     iconType: 'server',

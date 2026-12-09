@@ -62,7 +62,7 @@ Zooming inside the **Business Logic Layer**, heavy CPU/ML work is isolated in th
 
 1. **Presentation Layer**
    - **Web Application**: React, TypeScript, and Tailwind CSS Single-Page Application serving both the Guest Mode UI and Authenticated Mode workspace UI.
-   - **Web Extension**: Firefox Manifest V3 extension reusing the client-side engine.
+   - **Web Extension**: Firefox extension reusing the client-side engine.
 
 2. **Serverless Functions (In-Browser Guest Mode — Live in MS4 MVP)**
    - **In-Browser Anonymiser**: Dedicated client-side TypeScript engine running **100% in browser RAM** via Web Workers (**PDF-LIB**, **PDFium**, **STDNUM** rules/dictionaries, and self-served **Hugging Face ONNX NER** model), performing lightweight anonymisation and local `.dsw` export with zero server transmission or persistence.

@@ -67,13 +67,13 @@ const NODES: Record<NodeId, ComponentNode> = {
     icon: Globe,
     flows: ['guest', 'authenticated'],
     network: 'Untrusted Network (User Device)',
-    tech: 'React, TypeScript, Tailwind CSS · Manifest V3 (planned)',
+    tech: 'React, TypeScript, Tailwind CSS · Firefox Extension',
     summary:
-      'Runs the React/TS web app and lightweight Guest Mode engine 100% in browser RAM, alongside the planned Manifest V3 browser extension.',
+      'Runs the React/TS web app and lightweight Guest Mode engine 100% in browser RAM, alongside the Firefox browser extension.',
     details: [
       'web_app: Guest Mode detects and masks PII entirely client-side with zero server persistence and a simplified UI.',
       'Authenticated Mode communicates over HTTPS with NGINX for multi-file workspaces, heavy OCR/NER, and reversible pseudonymisation.',
-      'extension (Planned): Chrome & Firefox Manifest V3 popup reusing the same client-side TypeScript engine.',
+      'extension: Firefox browser extension (MS4) reusing the same client-side TypeScript engine.',
     ],
   },
   nginx: {
@@ -86,7 +86,7 @@ const NODES: Record<NodeId, ComponentNode> = {
     network: 'edge-net (only container exposing host ports)',
     tech: 'NGINX (prod: TLS 1.3 + /dist · dev: HTTP + Vite HMR)',
     summary:
-      'Single public entry point into the IEETA VM. Serves the compiled React SPA and reverse-proxies /api and /auth traffic.',
+      'Single public entry point into the VM. Serves the compiled React SPA and reverse-proxies /api and /auth traffic.',
     details: [
       'reverse_proxy: Terminates TLS 1.3 in prod, routes /api to fastAPI and /auth to keycloak, enforces 25 MB upload limit, and blocks /auth/admin externally.',
       'web_server: Serves compiled React /dist static bundle in prod (or proxies / + HMR WebSockets to Vite in dev).',
@@ -552,10 +552,10 @@ export default function DeploymentDiagram(): React.JSX.Element {
             </marker>
           </defs>
 
-          {/* Outer VM Box: IEETA VM */}
+          {/* Outer VM Box: VM */}
           <rect x="218" y="16" width="906" height="568" rx="14" className={styles.vmFrame} />
           <text x="236" y="38" className={styles.vmTitle}>
-            IEETA VM (Self-Hosted Docker Host)
+            VM (Self-Hosted Docker Host)
           </text>
 
           {/* Network Zones inside VM */}
@@ -645,7 +645,7 @@ export default function DeploymentDiagram(): React.JSX.Element {
               extension
             </text>
             <text x="100" y="370" textAnchor="middle" className={styles.innerSub}>
-              Manifest V3 (Future)
+              Firefox (MS4)
             </text>
           </g>
 

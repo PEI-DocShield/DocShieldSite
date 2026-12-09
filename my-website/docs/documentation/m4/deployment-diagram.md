@@ -14,7 +14,7 @@ This document updates the **[Milestone 2 Deployment Diagram](/docs/documentation
 
 ## Changelog from Milestone 2
 
-- **Moved to self-hosted Docker Compose on the IEETA VM** (`dev` and `prod` profiles), replacing Apache Cloud Stack and the separate API Gateway.
+- **Moved to self-hosted Docker Compose on the VM** (`dev` and `prod` profiles), replacing Apache Cloud Stack and the separate API Gateway.
 - **Segmented Docker networking:** Introduced `edge-net` (only NGINX exposes `:80` / `:443`) and `internal-net` (`internal: true`, no public ports or outbound internet), removing unnecessary internal mTLS overhead on a single host.
 - **Updated container stack:** Upgraded PostgreSQL 14 → **PostgreSQL 17** (`docshield` DB), replaced **MinIO** with **SeaweedFS S3** (S3 auth enabled), added **RabbitMQ** and **Celery** (`backend-worker`), and moved key management to **Docker Secrets (`MASTER_KEK`)**.
 - **Client-side Guest Mode:** Replaced server-side `tmpfs` guest execution with 100% in-browser execution.
