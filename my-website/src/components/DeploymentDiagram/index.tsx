@@ -119,10 +119,10 @@ const NODES: Record<NodeId, ComponentNode> = {
     network: 'edge-net + internal-net',
     tech: 'FastAPI, Python 3.12 (shared backend-service image)',
     summary:
-      'Validates Keycloak JWTs, ingests uploads (≤ 25 MB), performs app-level AES-256-GCM envelope encryption, and drives workspace review & audit APIs.',
+      'Handles upload Ingestion (Validation, Format Routing, Encrypt Original) and synchronous Workspaces & Delivery (Open Workspace, Review & Revert, Delivery).',
     details: [
-      'Validates MIME types and SHA-256 checksums synchronously (no custom pre-encryption compression).',
-      'Encrypts raw files with per-workspace DEKs (wrapped by MASTER_KEK) before writing to SeaweedFS S3.',
+      'Ingestion: Validates JWTs, MIME types, ≤ 25 MB size, and SHA-256 checksums, routes by format, encrypts original files with workspace DEKs into SeaweedFS S3, and enqueues job_id in RabbitMQ.',
+      'Workspaces & Delivery: Synchronously opens saved workspaces (loading DB state and decrypting S3 previews), handles review/token reversion, audit logs, and sanitised downloads.',
       'Publishes only job_id references to RabbitMQ—never raw document bytes or unencrypted PII.',
     ],
   },
@@ -153,11 +153,11 @@ const NODES: Record<NodeId, ComponentNode> = {
     network: 'internal-net (internal: true)',
     tech: 'Celery (BSD-3-Clause), Tesseract OCR, Presidio, spaCy, pdfplumber/pypdf',
     summary:
-      'Isolated worker running baked-in OCR and NLP/NER models offline to extract text, detect PII, and persist encrypted outputs & vault mappings.',
+      'Isolated offline worker executing the 4-stage pipeline: Extraction (parsers, OCR, layout) → PII Detection → Anonymization → Save.',
     details: [
-      'Runs with --concurrency=1 and acks_late=True for predictable memory footprint and safe retries.',
-      'Decrypts raw files from SeaweedFS using the workspace DEK, runs extraction/NER, writes sanitised output back to S3, and stores encrypted token vault entries in PostgreSQL.',
-      'Zero outbound internet access on internal-net.',
+      '1. Ingestion (Extract): Runs Format Parsers, Text Extraction & OCR (Tesseract), and Layout & Coordinates extraction after decrypting the raw file from SeaweedFS.',
+      '2. PII Detection & 3. Anonymization: Runs NLP (Presidio/spaCy) + Regex & Dictionaries, then applies Replacement, Suppression, Hashing, or Tokenization.',
+      '4. Save: Encrypts outputs with the workspace DEK, persists metadata/vault in PostgreSQL, and saves sanitised files to SeaweedFS S3 (zero outbound internet access).',
     ],
   },
   postgres: {

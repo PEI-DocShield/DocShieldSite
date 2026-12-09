@@ -26,7 +26,7 @@ export const TRANSITION_FOLDERS: FolderItem[] = [
     accentBg: 'rgba(37, 130, 142, 0.12)',
     description: 'Layered self-hosted Docker architecture, Guest vs. Authenticated split, and tech stack.',
     itemCount: 5,
-    filesPreview: ['Layered Diagram', 'Tech Stack', 'Changelog (M2)'],
+    filesPreview: ['Layered Diagram', 'Business Logic', 'Changelog (M2)'],
     iconType: 'layers',
     updatedAt: 'Updated Dec 2026',
   },

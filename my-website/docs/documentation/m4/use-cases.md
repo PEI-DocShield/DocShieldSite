@@ -54,10 +54,10 @@ Beatriz is a hospital manager who handles large volumes of sensitive patient fil
   3. The engine applies the chosen masking method in memory without creating a server-side reversibility vault.
   4. The system presents the simplified guest review interface.
 - **Main Flow (Authenticated Mode — Async Backend Pipeline)**:
-  1. The authenticated user selects and uploads a file (≤ 25 MB) via NGINX (HTTPS / TLS 1.3) to `backend-api` (FastAPI).
-  2. `backend-api` validates the JWT (Keycloak JWKS), MIME type, and SHA-256 fingerprint, encrypts the file using the workspace DEK (AES-256-GCM envelope encryption), stores it in **SeaweedFS S3**, and enqueues a `job_id` in **RabbitMQ**.
-  3. `backend-worker` (Celery, `--concurrency=1`, `acks_late=True`) consumes the `job_id`, decrypts the file in memory, runs text/layout extraction (including Tesseract OCR for scanned pages) and Presidio/spaCy/regex detection.
-  4. The worker applies the chosen anonymization or pseudonymization method, stores the encrypted sanitised output in SeaweedFS S3, and persists detected entities and AES-256-GCM encrypted token vault entries (for pseudonymization) in **PostgreSQL 17**.
+  1. The authenticated user selects and uploads a file (≤ 25 MB) via NGINX (HTTPS / TLS 1.3) to **Backend API** (`FastAPI`).
+  2. **Backend API** (*Ingestion — Upload & Dispatch*) validates the JWT (Keycloak JWKS), MIME type, and SHA-256 fingerprint, routes by format, encrypts the original file using the workspace DEK (AES-256-GCM envelope encryption) into **SeaweedFS S3**, records the job metadata in **PostgreSQL 17**, and enqueues a `job_id` in **RabbitMQ**.
+  3. **Processing Worker** (`Celery`, `--concurrency=1`, `acks_late=True`) consumes the `job_id`, decrypts the raw file in memory, and runs *Ingestion (Extract)* (`Format Parsers`, `Text Extraction & OCR`, `Layout & Coordinates`) followed by *PII Detection* (`NLP` Presidio/spaCy + `Regex & Dictionaries`).
+  4. The worker applies *Anonymization* (`Replacement`, `Suppression`, `Hashing`, or `Tokenization`) and *Save* (encrypting and storing the sanitised output in SeaweedFS S3, and persisting metadata, detected entities, and encrypted token vault entries in **PostgreSQL 17**).
   5. The web interface presents the processed document ready for interactive review.
 - **Alternative / Exception Flows**:
   - *File exceeds 25 MB or unsupported MIME type (Authenticated):* NGINX / `backend-api` rejects the upload with a clear validation error without persisting data.
@@ -128,7 +128,7 @@ Beatriz is a hospital manager who handles large volumes of sensitive patient fil
   1. The user creates or opens a multi-file **Workspace** from their dashboard.
   2. Uploaded documents, sanitised outputs, detected entities, and token vault mappings are encrypted using the workspace's unique **AES-256-GCM Data Encryption Key (DEK)** (wrapped by `MASTER_KEK`).
   3. Encrypted files are stored in **SeaweedFS S3**, while workspace metadata, wrapped DEKs, entities, and encrypted token mappings are stored in **PostgreSQL 17** (`docshield` DB).
-  4. In future sessions, the user accesses their dashboard, lists saved workspaces and documents, and resumes editing or review where they left off.
+  4. In future sessions, the user opens a saved workspace from their dashboard; **Backend API** (*Workspaces & Delivery*) synchronously loads workspace metadata, documents, and entities from PostgreSQL and decrypts previews from SeaweedFS S3 using `MASTER_KEK` so the user can resume immediately.
 - **Post-conditions**: Multi-file workspaces and their anonymization states are securely persisted and recoverable exclusively by the authenticated owner.
 
 ### UC07: Export and Import of Portable Workspace

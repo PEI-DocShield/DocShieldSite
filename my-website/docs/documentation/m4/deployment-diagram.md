@@ -14,7 +14,7 @@ This document updates the **[Milestone 2 Deployment Diagram](/docs/documentation
 
 - **Moved to self-hosted Docker Compose on the IEETA VM** (`dev` and `prod` profiles), replacing Apache Cloud Stack and the separate API Gateway.
 - **Segmented Docker networking:** Introduced `edge-net` (only NGINX exposes `:80` / `:443`) and `internal-net` (`internal: true`, no public ports or outbound internet), removing unnecessary internal mTLS overhead on a single host.
-- **Updated container stack:** Upgraded PostgreSQL 14 → single **PostgreSQL 17** container (`keycloak` + `docshield` DBs), replaced **MinIO** with **SeaweedFS S3** (S3 auth enabled), added **RabbitMQ (+ DLQ)** and **Celery** (`backend-worker`), and moved key management to **Docker Secrets (`MASTER_KEK`)**.
+- **Updated container stack:** Upgraded PostgreSQL 14 → **PostgreSQL 17** (`docshield` DB), replaced **MinIO** with **SeaweedFS S3** (S3 auth enabled), added **RabbitMQ** and **Celery** (`backend-worker`), and moved key management to **Docker Secrets (`MASTER_KEK`)**.
 - **Client-side Guest Mode:** Replaced server-side `tmpfs` guest execution with 100% in-browser execution.
 - **Added interactive SVG topology diagram** with flow filtering (`Full Stack`, `Guest Mode`, `Authenticated Flow`), hover arrow tracing, and fullscreen view.
 
@@ -37,22 +37,20 @@ DocShield is deployed as a **self-hosted Docker Compose stack** supporting separ
 
 ### 2. Identity & Access Management (`keycloak`)
 - **Container**: Keycloak IAM instance attached to `edge-net` and `internal-net`.
-- **Protocol**: OAuth 2.0 and OpenID Connect (OIDC) with PKCE.
+- **Protocol**: OAuth 2.0 and OpenID Connect (OIDC).
 - **Responsibilities**: User registration, login, RBAC, and JWT session issuance for authenticated users.
 
 ### 3. Application & Processing Tier (`backend-service`)
 Built from a shared **Python 3.12** container image split into two runtime roles:
-- **`backend-api` (FastAPI)** *(attached to `edge-net` + `internal-net`)*: Verifies Keycloak JWTs (JWKS), handles synchronous ingestion (≤ 25 MB, without custom pre-encryption compression), performs app-level AES-256-GCM envelope encryption, enqueues jobs, and serves workspace review, selective reversion, and audit endpoints.
-- **`backend-worker` (Celery)** *(attached to `internal-net` only)*: Runs with `--concurrency=1` and `acks_late=True`, consuming `job_id` references from RabbitMQ. OCR (Tesseract), PDF/DOCX extractors (`pdfplumber`, `pypdf`, `pdfminer.six`), and NLP/NER models (Presidio, spaCy) are baked into the image.
+- **`backend-api` (FastAPI)** *(attached to `edge-net` + `internal-net`)*: Verifies Keycloak JWTs (JWKS), handles upload ingestion (**Validation**, **Format Routing**, and **Encrypt Original** into SeaweedFS S3, ≤ 25 MB), dispatches `job_id` to RabbitMQ, and serves **Workspaces & Delivery** (opening workspaces, interactive review, selective token reversion, audit logs, and sanitised downloads).
+- **`backend-worker` (Celery)** *(attached to `internal-net` only)*: Runs with `--concurrency=1` and `acks_late=True`, consuming `job_id` references from RabbitMQ through the 4-stage offline pipeline (**1. Ingestion Extraction** with format parsers/OCR/layout → **2. PII Detection** with Presidio/spaCy/regex → **3. Anonymization** → **4. Save** encrypted output & metadata).
 
 ### 4. Message Broker (`rabbitmq`)
-- **Container**: RabbitMQ on `internal-net` with a configured **Dead-Letter Queue (DLQ)** for failed jobs.
+- **Container**: RabbitMQ on `internal-net`.
 - **Responsibilities**: Asynchronous task queueing between `backend-api` and `backend-worker`; carries only `job_id` metadata (never raw document bytes).
 
 ### 5. Relational Database (`postgres:17`)
-- **Container**: Single **PostgreSQL 17** container on `internal-net` hosting two logically isolated databases with separate credentials:
-  - `keycloak` (`kc_user`): Keycloak realm, users, and sessions.
-  - `docshield` (`app_user`): Workspaces, document metadata, wrapped per-workspace DEKs, encrypted token vault entries, and audit logs.
+- **Container**: **PostgreSQL 17** container on `internal-net` hosting `docshield` (`app_user`) for workspaces, document metadata, wrapped per-workspace DEKs, encrypted token vault entries, and audit logs.
 
 ### 6. Object Storage (`seaweedfs`)
 - **Container**: **SeaweedFS** S3-compatible object storage on `internal-net` with **S3 authentication enabled**.
