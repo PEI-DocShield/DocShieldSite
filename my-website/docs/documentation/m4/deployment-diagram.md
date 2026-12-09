@@ -10,6 +10,8 @@ import DeploymentDiagram from '@site/src/components/DeploymentDiagram';
 This document updates the **[Milestone 2 Deployment Diagram](/docs/documentation/m2/deployment-diagram)** for the Transition phase.
 :::
 
+> **Scope:** The **MS4 MVP** runs the **Guest Mode** path (client-side browser + NGINX/Docker frontend container — selectable via the **`Guest Mode`** filter below). The **Authenticated Flow** containers (`keycloak`, `fastAPI`, `rabbitMQ`, `python + celery`, `postgreSQL 17`, `seaweedFS`, `Docker Secrets`) represent the **MS4+ target deployment**.
+
 ## Changelog from Milestone 2
 
 - **Moved to self-hosted Docker Compose on the IEETA VM** (`dev` and `prod` profiles), replacing Apache Cloud Stack and the separate API Gateway.

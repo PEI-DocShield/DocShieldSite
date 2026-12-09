@@ -12,7 +12,7 @@ This document updates the **[Milestone 3 Terms and Conditions](/docs/documentati
 
 - **Added Section 3 (Data Processing and Storage for Guest Users):** Explicitly documents that Guest Mode runs entirely on the user's device in the web browser with zero server storage/recovery, that closing or reloading discards unsaved work, and that exported workspace files contain original documents (unencrypted unless password-protected, with no password recovery).
 - **Clarified Section 2 (Conditions of Service Use):** Stated explicitly that users are solely responsible for uploaded content (illegal content, malware, IP/third-party rights).
-- **Renumbered subsequent sections** from Clauses 3–6 to Clauses 4–7.
+- **Renumbered subsequent sections** from Clauses 3–6 to Clauses 4–7 and specified **1 month of advance notice** for substantial changes in Clause 7.
 
 ---
 
@@ -66,4 +66,4 @@ These Terms and Conditions shall be governed by and construed in accordance with
 
 ## 7. Changes to the Terms
 
-The development team reserves the right to update or modify these terms at any time. In the event of substantial changes, users will be notified via a notice on the main dashboard with advance notice.
+The development team reserves the right to update or modify these terms at any time. In the event of substantial changes, users will be notified via a notice on the main dashboard with 1 month of advance.

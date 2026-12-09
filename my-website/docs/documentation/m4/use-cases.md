@@ -8,6 +8,8 @@ displayed_sidebar: null
 This document updates the **[Milestone 2 Use Cases](/docs/documentation/m2/use-cases)** for the Transition phase.
 :::
 
+> **Scope:** **Guest Mode** flows (client-side PDF/TXT anonymisation, local encrypted `.dsw` workspace export/import, Firefox extension) are delivered in the **MS4 MVP**. **Authenticated Mode** flows (Keycloak login, server-side multi-file workspaces, DOCX/OCR processing, selective reversibility, audit logs, and server-side GDPR deletion) are targeted for **MS4+**.
+
 ## Changelog from Milestone 2
 
 - **Updated Personas:** Renamed *The Occasional User - Francisco* to **The Guest User - Francisco** (reflecting 100% client-side Guest Mode) and replaced *The Company's DPO Team Member - Beatriz* with **The Hospital Manager - Beatriz** (handling high volumes of sensitive patient files).
@@ -47,7 +49,7 @@ Beatriz is a hospital manager who handles large volumes of sensitive patient fil
 **As a** user, **I want to** load or upload a document, **so that** the system can automatically process, extract, and mask sensitive information.
 
 - **Actor**: Guest User or Authenticated User
-- **Pre-conditions**: The user has a valid document (PDF, DOCX, TXT). For Authenticated Mode, the file size is ≤ 25 MB and the user is signed in via Keycloak.
+- **Pre-conditions**: The user has a valid document (**PDF or TXT** in client-side Guest Mode / MS4 MVP; **PDF, DOCX, or TXT** including scanned PDFs ≤ 25 MB in Authenticated Mode / MS4+ when signed in via Keycloak).
 - **Main Flow (Guest Mode — Client-Side)**:
   1. The guest selects a document via the web interface.
   2. The client-side TypeScript engine extracts text and runs lightweight PII detection **100% in browser RAM** (documents never leave the user's device).

@@ -8,6 +8,8 @@ displayed_sidebar: null
 This document updates the **[Milestone 2 Requirements](/docs/documentation/m2/requirements)** for the Transition phase.
 :::
 
+> **Scope:** **Guest Mode** requirements (client-side PDF/TXT processing, local encrypted `.dsw` workspace export/import, zero server retention) are delivered in the **MS4 MVP**. **Authenticated Mode** requirements (Keycloak login, server-side multi-file workspaces, DOCX/OCR processing, selective token reversion, and server audit logs) are targeted for **MS4+**.
+
 ## Changelog from Milestone 2
 
 - **Dropped cloud FaaS mandates:** Removed M2 `NFR03` / `NFR04` (AWS Lambda / Azure Functions) and replaced them with self-hosted Docker Compose deployment (`NFR03`) and asynchronous RabbitMQ + Celery worker isolation (`NFR04`).

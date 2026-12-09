@@ -5,13 +5,17 @@ displayed_sidebar: null
 milestone_name: M4
 order: 4
 phases:
-  - date: "3 november - 15 december"
+  - date: "4 november - 15 december"
     tasks:
-      - MVP
-      - Frontend - more anonymization techniques and other file formats options
-      - Backend - apply anonymization techniques and processing of file formats TXT, PDF
-      - Keycloak integration
-      - Simple database ?
+      - "MVP - Frontend: Client-side processing"
+      - "MVP - Frontend: Anonymization (Suppression, Tokenization & Hash)"
+      - "MVP - Frontend: File formats PDF & TXT"
+      - "MVP - Frontend: Optimized PII Detection"
+      - "MVP - Frontend: Encrypted portable workspace"
+      - "MVP - Frontend: Optimized interface for guest users"
+      - "MVP - Browser extension"
+      - "MVP - Deployment"
+      - Presentation
 ---
 
 ## Overview
