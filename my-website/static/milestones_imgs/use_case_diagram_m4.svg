@@ -17,10 +17,6 @@
     <marker id="uml-open" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#475569" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
     </marker>
-
-    <filter id="shadow" x="-2%" y="-2%" width="104%" height="106%">
-      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.06"/>
-    </filter>
   </defs>
 
   <!-- White background card -->
@@ -53,13 +49,13 @@
   <text x="104" y="674" text-anchor="middle" class="actor-name">Authenticated User</text>
 
   <!-- ================= DOCSHIELD SYSTEM BOUNDARY ================= -->
-  <rect x="218" y="20" width="560" height="820" rx="14" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.6" filter="url(#shadow)"/>
-  <path d="M 232 20 H 764 A 14 14 0 0 1 778 34 V 56 H 218 V 34 A 14 14 0 0 1 232 20 Z" fill="#F1F5F9"/>
+  <rect x="218" y="20" width="560" height="820" rx="14" fill="#EAEFF5" stroke="#64748B" stroke-width="1.6"/>
+  <path d="M 232 20 H 764 A 14 14 0 0 1 778 34 V 56 H 218 V 34 A 14 14 0 0 1 232 20 Z" fill="#DCE3EC"/>
   <line x1="218" y1="56" x2="778" y2="56" stroke="#CBD5E1" stroke-width="1.2"/>
   <text x="498" y="43" text-anchor="middle" class="sys-title">DocShield</text>
 
   <!-- ================= BAND 1: GUEST & AUTHENTICATED (MS4 MVP) ================= -->
-  <rect x="238" y="70" width="520" height="326" rx="12" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.35" stroke-dasharray="6 4"/>
+  <rect x="238" y="70" width="520" height="326" rx="12" fill="#E6FBF6" stroke="#0D9488" stroke-width="1.35" stroke-dasharray="6 4"/>
   <rect x="254" y="80" width="248" height="22" rx="6" fill="#0D9488"/>
   <text x="378" y="94.5" text-anchor="middle" class="band-pill">GUEST &amp; AUTHENTICATED (MS4 MVP)</text>
 
@@ -98,7 +94,7 @@
   <text x="452" y="373" text-anchor="middle" class="uc-sub">Portable local .dsw (optional password)</text>
 
   <!-- ================= BAND 2: AUTHENTICATED USER ONLY (MS4+) ================= -->
-  <rect x="238" y="412" width="520" height="410" rx="12" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.35" stroke-dasharray="6 4"/>
+  <rect x="238" y="412" width="520" height="410" rx="12" fill="#E4EAFF" stroke="#4F46E5" stroke-width="1.35" stroke-dasharray="6 4"/>
   <rect x="254" y="422" width="234" height="22" rx="6" fill="#4F46E5"/>
   <text x="371" y="436.5" text-anchor="middle" class="band-pill">AUTHENTICATED USER ONLY (MS4+)</text>
 

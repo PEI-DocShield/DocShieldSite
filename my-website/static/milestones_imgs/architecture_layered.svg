@@ -9,9 +9,6 @@
       .conn        { fill: none; stroke: #1E293B; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
       .conn-dashed { fill: none; stroke: #475569; stroke-width: 1.7; stroke-dasharray: 5 4; stroke-linecap: round; stroke-linejoin: round; }
     </style>
-    <filter id="cardShadow" x="-2%" y="-2%" width="104%" height="106%">
-      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06"/>
-    </filter>
   </defs>
 
   <!-- Crisp white canvas -->
@@ -20,31 +17,31 @@
   <!-- ================= LAYER GROUP BOXES ================= -->
 
   <!-- 1. Proxy & Web Server -->
-  <rect x="28" y="22" width="560" height="168" rx="12" fill="#F4F5F7" stroke="#CBD5E1" stroke-width="1.5" filter="url(#cardShadow)"/>
+  <rect x="28" y="22" width="560" height="168" rx="12" fill="#E8EDF3" stroke="#94A3B8" stroke-width="1.6"/>
   <text x="308" y="47" text-anchor="middle" class="layer-title">Proxy &amp; Web Server</text>
 
   <!-- 2. Identity & Access (IAM) -->
-  <rect x="614" y="22" width="338" height="168" rx="12" fill="#F4F5F7" stroke="#CBD5E1" stroke-width="1.5" filter="url(#cardShadow)"/>
+  <rect x="614" y="22" width="338" height="168" rx="12" fill="#E8EDF3" stroke="#94A3B8" stroke-width="1.6"/>
   <text x="783" y="47" text-anchor="middle" class="layer-title">Identity &amp; Access (IAM)</text>
 
   <!-- 3A. Presentation Layer -->
-  <rect x="28" y="220" width="234" height="174" rx="12" fill="#F4F5F7" stroke="#CBD5E1" stroke-width="1.5" filter="url(#cardShadow)"/>
+  <rect x="28" y="220" width="234" height="174" rx="12" fill="#E8EDF3" stroke="#94A3B8" stroke-width="1.6"/>
   <text x="145" y="245" text-anchor="middle" class="layer-title">Presentation Layer</text>
 
   <!-- 3B. Serverless Functions (same neutral color as all other layer areas) -->
-  <rect x="28" y="410" width="234" height="166" rx="12" fill="#F4F5F7" stroke="#CBD5E1" stroke-width="1.5" filter="url(#cardShadow)"/>
+  <rect x="28" y="410" width="234" height="166" rx="12" fill="#E8EDF3" stroke="#94A3B8" stroke-width="1.6"/>
   <text x="145" y="435" text-anchor="middle" class="layer-title">Serverless Functions</text>
 
   <!-- 4. Business Logic Layer -->
-  <rect x="288" y="220" width="346" height="356" rx="12" fill="#F4F5F7" stroke="#CBD5E1" stroke-width="1.5" filter="url(#cardShadow)"/>
+  <rect x="288" y="220" width="346" height="356" rx="12" fill="#E8EDF3" stroke="#94A3B8" stroke-width="1.6"/>
   <text x="461" y="245" text-anchor="middle" class="layer-title">Business Logic Layer</text>
 
   <!-- 5. Data Persistence Layer -->
-  <rect x="660" y="220" width="292" height="356" rx="12" fill="#F4F5F7" stroke="#CBD5E1" stroke-width="1.5" filter="url(#cardShadow)"/>
+  <rect x="660" y="220" width="292" height="356" rx="12" fill="#E8EDF3" stroke="#94A3B8" stroke-width="1.6"/>
   <text x="806" y="245" text-anchor="middle" class="layer-title">Data Persistence Layer</text>
 
   <!-- 6. Security & Key Management -->
-  <rect x="288" y="606" width="664" height="118" rx="12" fill="#F4F5F7" stroke="#CBD5E1" stroke-width="1.5" filter="url(#cardShadow)"/>
+  <rect x="288" y="606" width="664" height="118" rx="12" fill="#E8EDF3" stroke="#94A3B8" stroke-width="1.6"/>
   <text x="620" y="631" text-anchor="middle" class="layer-title">Security &amp; Key Management</text>
 
   <!-- ================= CONNECTORS (all routed cleanly around titles & subtitles) ================= -->
