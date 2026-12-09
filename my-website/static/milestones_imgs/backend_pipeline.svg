@@ -28,7 +28,7 @@
   <rect x="0" y="0" width="1120" height="770" rx="16" fill="#FFFFFF"/>
 
   <!-- ================= 1. BACKEND API CONTAINER ================= -->
-  <rect x="64" y="20" width="972" height="202" rx="14" fill="#E8EDF3" stroke="#0284C7" stroke-width="1.8"/>
+  <rect x="64" y="20" width="972" height="202" rx="14" fill="#F4F5F7" stroke="#0284C7" stroke-width="1.8"/>
   <!-- Header bar -->
   <path d="M 78 20 H 1022 A 14 14 0 0 1 1036 34 V 64 H 64 V 34 A 14 14 0 0 1 78 20 Z" fill="#E0F2FE"/>
   <line x1="64" y1="64" x2="1036" y2="64" stroke="#BAE6FD" stroke-width="1.2"/>
@@ -88,7 +88,7 @@
   <text x="250" y="297" class="persist-s">RabbitMQ (job_id only)</text>
 
   <!-- ================= 3. PROCESSING WORKER CONTAINER ================= -->
-  <rect x="64" y="344" width="972" height="248" rx="14" fill="#E8EDF3" stroke="#16A34A" stroke-width="1.8"/>
+  <rect x="64" y="344" width="972" height="248" rx="14" fill="#F4F5F7" stroke="#16A34A" stroke-width="1.8"/>
   <!-- Header bar -->
   <path d="M 78 344 H 1022 A 14 14 0 0 1 1036 358 V 388 H 64 V 358 A 14 14 0 0 1 78 344 Z" fill="#DCFCE7"/>
   <line x1="64" y1="388" x2="1036" y2="388" stroke="#BBF7D0" stroke-width="1.2"/>
