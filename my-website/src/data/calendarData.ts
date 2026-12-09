@@ -13,7 +13,7 @@ export interface MilestoneItem {
 export const calendarData: MilestoneItem[] = [
   {
     id: 'milestone-1',
-    name: 'M1',
+    name: 'MS1',
     link: '/docs/milestones/milestone1',
     phases: [
       {
@@ -33,7 +33,7 @@ export const calendarData: MilestoneItem[] = [
   },
   {
     id: 'milestone-2',
-    name: 'M2',
+    name: 'MS2',
     link: '/docs/milestones/milestone2',
     phases: [
       {
@@ -53,7 +53,7 @@ export const calendarData: MilestoneItem[] = [
   },
   {
     id: 'milestone-3',
-    name: 'M3',
+    name: 'MS3',
     link: '/docs/milestones/milestone3',
     phases: [
       {
@@ -73,24 +73,28 @@ export const calendarData: MilestoneItem[] = [
   },
   {
     id: 'milestone-4',
-    name: 'M4',
+    name: 'MS4',
     link: '/docs/milestones/milestone4',
     phases: [
       {
         date: '4 november - 15 december',
         tasks: [
-          'MVP',
-          'Frontend - more anonymization techniques and other file formats options',
-          'Backend - apply anonymization techniques and processing of file formats TXT, PDF',
-          'Keycloak integration',
-          'Simple database ?',
+          'MVP - Frontend: Client-side processing',
+          'MVP - Frontend: Anonymization (Suppression, Tokenization & Hash)',
+          'MVP - Frontend: File formats PDF & TXT',
+          'MVP - Frontend: Optimized PII Detection',
+          'MVP - Frontend: Encrypted portable workspace',
+          'MVP - Frontend: Optimized interface for guest users',
+          'MVP - Browser extension',
+          'MVP - Deployment',
+          'Presentation',
         ]
       }
     ]
   },
   {
     id: 'milestone-4+',
-    name: 'M4+',
+    name: 'MS4+',
     link: '#milestone-4+',
     phases: [
       {
@@ -100,9 +104,9 @@ export const calendarData: MilestoneItem[] = [
           'Differenciation between no login required system and full system with login: Login Page & Authentication',
           'Implementation of reverse anonymization option',
           'Expand the anonymization: Images & Multilingual support and selection of specific areas for anonymization',
-          'Deployment',
           'Optimization',
           'Testing: Usability & Stress',
+          'Final Deployment',
           'Students@DETI',
         ]
       }
