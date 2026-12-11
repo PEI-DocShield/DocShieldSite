@@ -17,7 +17,7 @@ This document updates the **[Milestone 2 Architecture](/docs/documentation/m2/ar
 ## Changelog from Milestone 2
 
 - **Added MS4 Client-Side MVP Architecture (`mvp_architecture.png`):** Documented the live browser-only MVP (`React` + `Tailwind CSS`, `PDF-LIB` / `PDFium`, `STDNUM`, self-served Hugging Face ONNX NER, Browser Storage, encrypted `.dsw` local workspace, and Firefox Web Extension).
-- **Consolidated MS4+ target into a layered, self-hosted Docker architecture (`architecture_layered.svg` + `backend_pipeline.svg`):** Replaced the M2 API Gateway / microservices layout with clear layer separation (Proxy & Web Server → Presentation → Serverless Functions → Business Logic → Data Persistence + IAM + Security & Key Management) and a zoomed-in **Business Logic Layer Internals** pipeline detailing split ingestion (`Backend API` validation/routing/raw encryption vs. `Processing Worker` extraction), PII Detection, Anonymization, Save, and synchronous `Workspaces & Delivery` (`Open Workspace`).
+- **Consolidated MS4+ target into a layered, self-hosted Docker architecture (`architecture_layered.png` + `backend_pipeline.png`):** Replaced the M2 API Gateway / microservices layout with clear layer separation (Proxy & Web Server → Presentation → Serverless Functions → Business Logic → Data Persistence + IAM + Security & Key Management) and a zoomed-in **Business Logic Layer Internals** pipeline detailing split ingestion (`Backend API` validation/routing/raw encryption vs. `Processing Worker` extraction), PII Detection, Anonymization, Save, and synchronous `Workspaces & Delivery` (`Open Workspace`).
 - **Updated technology stack (`state_of_art_v2.png`):** Upgraded Python 3.11 → **Python 3.12**, replaced **MinIO** (AGPLv3) with **SeaweedFS S3** (BSD, S3 auth enabled), standardized on **PostgreSQL 17** (`docshield` DB), and added **Docker Secrets (`MASTER_KEK`)** for app-level AES-256-GCM envelope encryption.
 
 ---
@@ -47,7 +47,7 @@ The **MS4 MVP** runs entirely on the client side, so documents never leave the u
 Planned for **MS4+**, DocShield extends the client-side MVP with a **layered, self-hosted Docker architecture** that keeps **Guest Mode** 100% in-browser while adding **Authenticated Mode** (asynchronous backend pipeline with encrypted persistence and reversible pseudonymisation).
 
 <div style={{ textAlign: 'center', margin: '2rem 0' }}>
-  <img src={useBaseUrl('/milestones_imgs/architecture_layered.svg')} alt="DocShield Layered Architecture" style={{ maxWidth: '100%', borderRadius: '12px', boxShadow: '0 4px 20px rgba(0,0,0,0.18)' }} />
+  <img src={useBaseUrl('/milestones_imgs/architecture_layered.png')} alt="DocShield Layered Architecture" style={{ maxWidth: '100%', borderRadius: '12px', boxShadow: '0 4px 20px rgba(0,0,0,0.18)' }} />
 </div>
 
 ### Business Logic Layer Internals
@@ -55,7 +55,7 @@ Planned for **MS4+**, DocShield extends the client-side MVP with a **layered, se
 Zooming inside the **Business Logic Layer**, heavy CPU/ML work is isolated in the **Processing Worker**, while synchronous HTTP workflows (initial upload validation/encryption and **opening/reviewing/delivering workspaces**) live inside **Backend API**:
 
 <div style={{ textAlign: 'center', margin: '2rem 0' }}>
-  <img src={useBaseUrl('/milestones_imgs/backend_pipeline.svg')} alt="Backend API and Processing Worker Internal Modules" style={{ maxWidth: '100%', borderRadius: '12px', boxShadow: '0 4px 20px rgba(0,0,0,0.18)' }} />
+  <img src={useBaseUrl('/milestones_imgs/backend_pipeline.png')} alt="Backend API and Processing Worker Internal Modules" style={{ maxWidth: '100%', borderRadius: '12px', boxShadow: '0 4px 20px rgba(0,0,0,0.18)' }} />
 </div>
 
 ### Architectural Layers & Technology Stack
